@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+  <!-- Cabeçalho do site -->
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sobre mim</title>
+  <meta name="description" content="Site pessoal." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Acessibilidade: link para pular o menu e ir ao conteúdo -->
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Cabeçalho com logo e navegação visível em todas as páginas -->
+  <header class="site">
+    <div class="container inner">
+       <!-- Marca (logo + título do site) -->
+      <div class="brand"><div class="logo" aria-hidden="true"> </div> <!-- quadradinho colorido (logo) -->
+      <span>Leônidas • Site Pessoal</span> <!-- nome do site -->
+    </div> 
+
+      <!-- Navegação principal -->
+      <nav aria-label="principal">
+        <ul>
+          <!-- Link ativo (página atual) -->
+          <li><a href="index.html" class="active">Sobre mim</a></li>
+          <!-- Outros links do menu -->
+          <li><a href="formacao.html" class="">Formação</a></li>
+          <li><a href="portfolio.html" class="">Portfólio</a></li>
+          <li><a href="contato.html" class="">Contato</a></li>
+        </ul>
+      </nav>
+    
+    </div>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main id="conteudo" class="container">
+    
+    <!-- Seção de apresentação -->
+    <section class="hero">
+      <div>
+        <h1>Olá, eu sou o Leônidas</h1>
+        <p class="lead">Estudante de Física Biomolecular e Engenharia de Software. Interesses: neurociência, biophysics, programação.
+      
+        <!-- Hobbies com grade responsiva -->
+        <div class="section">
+          <span class="badge">Hobbies</span>
+          <div class="grid" style="margin-top:10px">
+            <div class="feature"><h3>Estudo</h3>
+              <p>Caos e sistemas dinâmicos não lineares com aplicação em redes neurais biológicas, neurociência comportamental/neurociência da motivação, programação.</p></div>
+            <div class="feature"><h3>Criação</h3>
+              <p>Música lofi, pixel art.</p></div>
+            <div class="feature"><h3>Saúde</h3><p>Academia, nutrição, alimentação, andar de bike.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Caixa resumo (cartão) -->
+      <aside class="card">
+        <h2 style="margin-top:0">Resumo rápido</h2>
+        <ul>
+          <li>São Carlos, Brasil</li>
+          <li>Interesses: neurofísica, web e IA </li>
+          <li>Idiomas: Português e Inglês.</li>
+        </ul>
+      </aside>
+    </section>
+  
+  </main>
+
+  <!-- Rodapé -->
+  <footer>
+    © 2025 • Leônidas
+  </footer>
+</body>
+</html>

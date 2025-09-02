@@ -1,0 +1,235 @@
+/* Paleta de cores */
+:root{
+   /* :root = seletor do elemento raiz (html)
+     usado aqui para guardar variáveis globais de cores/estilos */
+  --bg:#F4E1C1;      /* fundo pergaminho */
+  --panel:#FAE9CF;   /* caixas/painéis */
+  --text:#2D1B0F;    /* texto principal (marrom escuro) */
+  --muted:#775B49;   /* textos secundários/legendas */
+  --brand:#8B5CF6;   /* roxo destaque (links, ativos) */
+  --brand-2:#EAB308; /* dourado (hover/acentos) */
+  --border:#00000020;/* borda sutil */
+  --radius:14px; --maxw:1000px;
+}
+
+/* regras base e pano de fundo(gradientes, cor principal, fixar background */
+*{box-sizing:border-box} 
+/* Aplica box-sizing para todos os elementos */
+html,body{height:100%} /* Garante que html e body ocupem 100% da altura */
+body{
+  margin:0; /* remove margens padrão */
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif; /* fontes principais */
+  color:var(--text);  /* cor padrão do texto */
+  /* Fundo com textura leve usando degradês radiais */
+  background:
+    radial-gradient(1200px 600px at -10% -10%, rgba(234,179,8,.15), transparent), /* degradê dourado */
+    radial-gradient(800px 450px at 120% -5%, rgba(139,92,246,.12), transparent), /* degradê roxo */
+    var(--bg); /* cor de fundo base */
+  background-attachment: fixed; /* fixa o fundo ao rolar a página */
+}
+/* ===== Links ===== */
+a{
+  color:var(--brand);  /* cor padrão dos links (roxo do tema) */
+  text-decoration:none    /* remove o sublinhado */
+}
+
+a:hover{
+  color:var(--brand-2);   /* muda a cor ao passar o mouse (dourado) */
+  text-decoration:underline /* adiciona sublinhado no hover */
+}
+/* ===== Container ===== */
+.container{
+  max-width:var(--maxw);  /* largura máxima centralizada (ex.: 1000px) */
+  margin:0 auto;  /* centraliza horizontalmente */
+  padding:0 20px /* espaço interno nas laterais */
+}
+
+/* Acessibilidade: pular direto ao conteúdo */
+.skip{
+  position:absolute;   /* retira o link do fluxo normal */
+  left:-9999px;    /* joga o link para fora da tela */
+  top:auto;   /* mantém no fluxo vertical */
+  width:1px;  /* deixa praticamente invisível */
+  height:1px; /* deixa praticamente invisível */
+  overflow:hidden;/* esconde qualquer conteúdo extra */
+  /* Obs.: esse link só aparece quando recebe foco (via Tab). 
+   Assim, quem usa teclado pode pular direto para o conteúdo. */
+}
+/* Skip link visível apenas quando tem foco (acessibilidade) */
+.skip:focus{
+  left:16px; 
+  top:16px; 
+  width:auto; 
+  height:auto; 
+  padding:10px 12px;
+  background:var(--panel); 
+  border-radius:10px; 
+  border:1px solid var(--border);
+}
+
+/* Cabeçalho fixo com menu no topo */
+header.site{
+  position:sticky; top:0; z-index:10; /* fica fixo no topo */
+  backdrop-filter:saturate(120%) blur(6px);     /* efeito de vidro */
+  background:color-mix(in lab, var(--bg) 85%, transparent); /* fundo semi-transparente */
+  border-bottom:1px solid var(--border);  /* linha de separação */
+}
+/* Área interna do cabeçalho: logo + menu lado a lado */
+header .inner{
+  display:flex;  /* coloca elementos em linha */
+  align-items:center;  /* centraliza verticalmente */
+  justify-content:space-between; /* separa logo de menu */
+  padding:14px 0; 
+  gap:16px /* espaço entre itens */
+}
+/* Área da marca (logo + texto) */
+.brand{
+  display:flex;  /* logo e texto lado a lado */
+  align-items:center;   /* centraliza verticalmente */
+  gap:10px; /* espaço entre logo e texto */
+  font-weight:800;  /* texto em negrito forte */
+  color:var(--text) /* cor do texto padrão */
+}
+/* Logo quadradinho colorido */
+.logo{
+  width:34px; height:34px; border-radius:8px; /* cantos arredondados */
+  /* selo simples com gradiente roxo→dourado */
+  background:linear-gradient(135deg, #8B5E3C, #C19A6B);
+  box-shadow:0 8px 18px rgba(139, 94, 60, 0.35);
+}
+
+/* Lista do menu principal 
+   nav a         → estilo base de todos os links
+   nav a:hover   → estilo quando o mouse passa por cima (hover)
+   nav a.active  → estilo aplicado ao link da página atual (ativo)
+*/
+
+nav ul{
+  display:flex;  /* links em linha */
+  list-style:none;   /* remove marcadores */
+  gap:12px;    /* espaçamento entre links */
+  padding:0; /* remove espaçamentos padrão */
+  margin:0; /* remove espaçamentos padrão */
+  flex-wrap:wrap /* quebra linha em telas menores */
+}
+/* ===== Links do menu ===== */
+nav a{
+  display:inline-block;   /* permite padding e borda */
+  padding:10px 12px; 
+  border-radius:10px; 
+  font-weight:700; /* texto em negrito */
+  color:var(--text);  /* cor padrão do texto */
+  border:1px solid transparent;   /* borda invisível (evita “pulo” no hover) */
+}
+
+nav a:hover{
+  background:#C19A6B;
+  text-decoration:none;  /* remove sublinhado */
+  border-color:#fff;
+  color:#2D1B0F
+}
+
+nav a.active{
+  /* link da página atual */
+  background:#8B5E3C;  /* fundo marrom */
+  color:#fff; /* texto branco */
+  border-color:transparent;  /* sem borda */
+  text-shadow:0 1px 0 rgba(255,255,255,.35); /* leve relevo no texto */
+}
+
+/* ===== Layout principal ===== */
+main{padding:28px 0 40px}   /* espaçamento vertical */
+/* seção de destaque inicial (duas colunas: texto + cartão) */
+.hero{
+  display:grid;  /* layout em colunas */
+  grid-template-columns:1.2fr .8fr;  /* divide em duas colunas: texto maior + cartão menor */
+  gap:22px;  /* espaço entre colunas */
+  align-items:center /* centraliza verticalmente os itens */
+}
+/* cartão de destaque (caixa com fundo suave e borda) */
+.card{
+  background:linear-gradient(180deg, #ffffff66, #ffffff22);
+  border:1px solid var(--border); border-radius:var(--radius); padding:20px;
+}
+/* título principal */
+h1{font-size:clamp(28px, 4vw, 44px); margin:0 0 6px}
+/* subtítulo / texto auxiliar */
+.lead{
+  color:var(--muted); margin:0 0 14px
+}
+/* grade de 3 colunas iguais */
+.grid{
+  display:grid; grid-template-columns:repeat(3, 1fr); gap:16px
+}
+/* item dentro da grid (caixinhas menores) */
+.feature{
+  border:1px solid var(--border); border-radius:12px; padding:14px;
+  background:linear-gradient(180deg, #ffffff6b, #ffffff2a);
+}
+ /* espaçamento dos títulos dentro de features. */
+.feature h3{
+  margin:.2rem 0 .3rem /* espaço ao redor do título dentro da caixinha */
+}
+/* controla distância entre seções. */
+.section{margin:26px 0}  /* separação vertical entre seções */
+
+/* estilo do rodapé. */
+footer{
+  padding:28px 0;   /* espaçamento interno */
+  border-top:1px solid var(--border); /* linha separando do conteúdo */
+  color:var(--muted);  /* texto em cor secundária */
+  text-align:center;   /* centraliza texto */
+}
+
+/* estrutura do formulário (visual) */
+.form{
+  display:grid;   /* organiza campos em grade */
+  gap:12px;   /* espaço entre os campos */
+  max-width:620px      /* largura máxima do formulário */
+}
+
+/* campos de texto padrão, aparência dos campos. */
+input, textarea{
+  width:100%; padding:12px 14px; border-radius:10px;
+  border:1px solid var(--border); background:var(--panel); color:var(--text);
+  box-shadow: inset 0 1px 0 #ffffff80; /* leve relevo */
+}
+/* ajustes específicos (altura mínima e redimensionamento). */
+textarea{
+  min-height:140px; resize:vertical
+}
+
+/* Botão principal — marrom/bege */
+button.btn{
+  display:inline-block; padding:12px 16px; border-radius:12px; border:0;
+  font-weight:700; cursor:pointer;
+  background: linear-gradient(135deg, #8B5E3C, #C19A6B); /* marrom → bege */
+  color: #fff; /* texto branco */
+}
+/* button.btn:hover → efeito ao passar o mouse: clareia o botão */
+button.btn:hover{ 
+  filter: brightness(1.1); 
+} /* clareia no hover */
+
+/* Badges e galeria */
+/* .badge → etiquetas pequenas, arredondadas, usadas como rótulos */
+.badge{
+  display:inline-block; padding:6px 10px; border-radius:999px; /* deixa redondo */
+  border:1px solid var(--border); color:var(--text); background:#fff3; font-size:.9rem;
+}
+/* .gallery → organiza itens em grade flexível (ajusta conforme espaço) */
+.gallery{
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:14px
+}
+/* .thumb → estilo de cada item dentro da galeria (caixinhas) */
+.thumb{
+  border:1px solid var(--border); border-radius:10px; padding:12px;
+  background:linear-gradient(180deg, #ffffff60, #ffffff22);
+}
+
+/* Responsivo */
+/* @media (max-width:900px) → regras só para telas menores que 900px */
+@media (max-width: 900px){
+  .hero{grid-template-columns:1fr} /* hero vira 1 coluna (texto em cima, cartão embaixo) */
+  .grid{grid-template-columns:1fr}  /* grid vira 1 coluna (itens empilhados) */
+}

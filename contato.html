@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+  <!-- Cabeçalho do site -->
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contato</title>
+  <meta name="description" content="Site pessoal." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Acessibilidade: link para pular o menu e ir ao conteúdo -->
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Cabeçalho com logo e navegação visível em todas as páginas -->
+  <header class="site">
+    <div class="container inner">
+      <div class="brand"><div class="logo" aria-hidden="true"></div> <span>Leônidas • Site Pessoal</span></div>
+      
+      <nav aria-label="principal">
+        <ul>
+          <li><a href="index.html" class="">Sobre mim</a></li>
+          <li><a href="formacao.html" class="">Formação</a></li>
+          <li><a href="portfolio.html" class="">Portfólio</a></li>
+          <li><a href="contato.html" class="active">Contato</a></li>
+        </ul>
+      </nav>
+    
+    </div>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main id="conteudo" class="container">
+    
+    <!-- Seção contato -->
+    <section class="section">
+      <h1>Contato</h1>
+
+      
+      <form class="form" action="#">
+        <!-- rótulo + input de nome; required impede envio vazio -->
+        <label>Nome<br>
+          <input name="nome" placeholder="Seu nome" required>
+          <!-- 'required' valida no navegador; 'placeholder' orienta formato -->
+        </label>
+
+        <!-- e-mail com validação básica do tipo -->
+        <label>Email<br>
+          <input type="email" name="email" placeholder="email@exemplo.com" required>
+          <!-- type="email" checa padrão de email; 'name' identifica o campo no POST -->
+        </label>
+
+        <!-- textarea para mensagem longa; 'required' exige conteúdo -->
+        <label>Mensagem<br>
+          <textarea name="mensagem" placeholder="Escreva sua mensagem" required></textarea>
+          <!-- 'textarea' permite múltiplas linhas; pode ajustar tamanho via CSS -->
+        </label>
+
+        <!-- botão de envio (apenas visual por enquanto) -->
+        <button class="btn" type="submit">Enviar</button>
+      </form>
+    </section>
+  
+  </main>
+
+  <!-- Rodapé -->
+  <footer>
+    © 2025 • Leônidas  
+  </footer>
+
+  
+</body>
+</html>
