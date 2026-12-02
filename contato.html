@@ -33,10 +33,11 @@
   <main id="conteudo" class="container">
     
     <!-- Seção contato -->
-    <section class="section">
+    <section class="section contact-section">
+      <span class="eyebrow">Vamos conversar</span>
       <h1>Contato</h1>
+      <p class="lead">O formulário abaixo é apenas ilustrativo (front-end estático). Para falar comigo, use os links abaixo:</p>
 
-      
       <form class="form" action="#">
         <!-- rótulo + input de nome; required impede envio vazio -->
         <label>Nome<br>
@@ -56,16 +57,24 @@
           <!-- 'textarea' permite múltiplas linhas; pode ajustar tamanho via CSS -->
         </label>
 
-        <!-- botão de envio (apenas visual por enquanto) -->
-        <button class="btn" type="submit">Enviar</button>
+        <button class="btn" type="button" disabled>Formulário demonstrativo</button>
       </form>
+
+      <div class="contact-links" aria-label="Links de contato">
+        <a href="https://www.linkedin.com/in/leonidas-costa/" target="_blank" rel="noopener noreferrer">
+          LinkedIn <span aria-hidden="true">↗</span>
+        </a>
+        <a href="https://github.com/leonidassc" target="_blank" rel="noopener noreferrer">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </div>
     </section>
   
   </main>
 
   <!-- Rodapé -->
   <footer>
-    © 2025 • Leônidas  
+    © 2026 • Leônidas
   </footer>
 
   
