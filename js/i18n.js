@@ -121,15 +121,39 @@ const translations = {
 
 const languageButtons = document.querySelectorAll("[data-language]");
 const navigationLinks = document.querySelectorAll('nav a[href^="#"]');
+const navigationSections = Array.from(navigationLinks, (link) =>
+  document.getElementById(link.getAttribute("href").slice(1))
+).filter(Boolean);
 
-function updateActiveNavigation() {
+function setActiveNavigation(sectionId) {
   navigationLinks.forEach((link) => {
-    if (link.getAttribute("href") === window.location.hash) {
+    if (link.getAttribute("href") === `#${sectionId}`) {
       link.setAttribute("aria-current", "location");
     } else {
       link.removeAttribute("aria-current");
     }
   });
+}
+
+function updateActiveNavigationFromHash() {
+  setActiveNavigation(window.location.hash.slice(1));
+}
+
+function updateActiveNavigationOnScroll() {
+  const isAtPageBottom =
+    window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  if (isAtPageBottom) {
+    setActiveNavigation(navigationSections[navigationSections.length - 1].id);
+    return;
+  }
+
+  const headerBottom = document.querySelector(".site").getBoundingClientRect().bottom;
+  const activationPoint = headerBottom + 32;
+  const activeSection = navigationSections
+    .filter((section) => section.getBoundingClientRect().top <= activationPoint)
+    .pop() || navigationSections[0];
+
+  setActiveNavigation(activeSection.id);
 }
 
 function setLanguage(language) {
@@ -181,6 +205,8 @@ languageButtons.forEach((button) => {
   button.addEventListener("click", () => setLanguage(button.dataset.language));
 });
 
-window.addEventListener("hashchange", updateActiveNavigation);
-updateActiveNavigation();
+window.addEventListener("hashchange", updateActiveNavigationFromHash);
+window.addEventListener("scroll", updateActiveNavigationOnScroll, { passive: true });
+window.addEventListener("resize", updateActiveNavigationOnScroll);
+updateActiveNavigationOnScroll();
 setLanguage(document.documentElement.lang === "en" ? "en" : "pt-BR");
