@@ -355,6 +355,7 @@ p {
 
 .education-card {
   padding: 22px;
+  transition: transform .2s ease, box-shadow .2s ease;
 }
 
 .card-marker {
