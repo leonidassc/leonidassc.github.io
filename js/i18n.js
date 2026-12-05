@@ -120,6 +120,17 @@ const translations = {
 };
 
 const languageButtons = document.querySelectorAll("[data-language]");
+const navigationLinks = document.querySelectorAll('nav a[href^="#"]');
+
+function updateActiveNavigation() {
+  navigationLinks.forEach((link) => {
+    if (link.getAttribute("href") === window.location.hash) {
+      link.setAttribute("aria-current", "location");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+}
 
 function setLanguage(language) {
   const dictionary = translations[language];
@@ -170,4 +181,6 @@ languageButtons.forEach((button) => {
   button.addEventListener("click", () => setLanguage(button.dataset.language));
 });
 
+window.addEventListener("hashchange", updateActiveNavigation);
+updateActiveNavigation();
 setLanguage(document.documentElement.lang === "en" ? "en" : "pt-BR");

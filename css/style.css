@@ -132,6 +132,7 @@ nav a {
 }
 
 nav a:hover,
+nav a[aria-current="location"],
 nav a:focus-visible {
   color: var(--claro);
   background: var(--principal);
