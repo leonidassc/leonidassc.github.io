@@ -124,6 +124,18 @@ const navigationLinks = document.querySelectorAll('nav a[href^="#"]');
 const navigationSections = Array.from(navigationLinks, (link) =>
   document.getElementById(link.getAttribute("href").slice(1))
 ).filter(Boolean);
+const navigationAnchorOffset = Math.max(
+  ...navigationSections.map((section) => {
+    const rootStyle = window.getComputedStyle(document.documentElement);
+    const sectionStyle = window.getComputedStyle(section);
+    return (
+      (parseFloat(rootStyle.scrollPaddingTop) || 0) +
+      (parseFloat(sectionStyle.scrollMarginTop) || 0)
+    );
+  })
+);
+let navigationScrollTimer;
+let isNavigatingToSection = false;
 
 function setActiveNavigation(sectionId) {
   navigationLinks.forEach((link) => {
@@ -136,7 +148,32 @@ function setActiveNavigation(sectionId) {
 }
 
 function updateActiveNavigationFromHash() {
-  setActiveNavigation(window.location.hash.slice(1));
+  const sectionId = window.location.hash.slice(1);
+  if (!navigationSections.some((section) => section.id === sectionId)) {
+    updateActiveNavigationOnScroll();
+    return;
+  }
+
+  isNavigatingToSection = true;
+  setActiveNavigation(sectionId);
+  scheduleNavigationScrollUpdate();
+}
+
+function scheduleNavigationScrollUpdate() {
+  window.clearTimeout(navigationScrollTimer);
+  navigationScrollTimer = window.setTimeout(() => {
+    isNavigatingToSection = false;
+    updateActiveNavigationOnScroll();
+  }, 160);
+}
+
+function handleNavigationScroll() {
+  if (isNavigatingToSection) {
+    scheduleNavigationScrollUpdate();
+    return;
+  }
+
+  updateActiveNavigationOnScroll();
 }
 
 function updateActiveNavigationOnScroll() {
@@ -148,7 +185,7 @@ function updateActiveNavigationOnScroll() {
   }
 
   const headerBottom = document.querySelector(".site").getBoundingClientRect().bottom;
-  const activationPoint = headerBottom + 32;
+  const activationPoint = Math.max(headerBottom + 32, navigationAnchorOffset + 1);
   const activeSection = navigationSections
     .filter((section) => section.getBoundingClientRect().top <= activationPoint)
     .pop() || navigationSections[0];
@@ -205,8 +242,16 @@ languageButtons.forEach((button) => {
   button.addEventListener("click", () => setLanguage(button.dataset.language));
 });
 
+navigationLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    isNavigatingToSection = true;
+    setActiveNavigation(link.getAttribute("href").slice(1));
+    scheduleNavigationScrollUpdate();
+  });
+});
+
 window.addEventListener("hashchange", updateActiveNavigationFromHash);
-window.addEventListener("scroll", updateActiveNavigationOnScroll, { passive: true });
+window.addEventListener("scroll", handleNavigationScroll, { passive: true });
 window.addEventListener("resize", updateActiveNavigationOnScroll);
 updateActiveNavigationOnScroll();
 setLanguage(document.documentElement.lang === "en" ? "en" : "pt-BR");
