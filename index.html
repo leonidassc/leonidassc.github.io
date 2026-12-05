@@ -1,95 +1,185 @@
 <!doctype html>
 <html lang="pt-BR">
-  <!-- Cabeçalho do site -->
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sobre mim</title>
-  <meta name="description" content="Site pessoal." />
+  <meta name="description" content="Conheça a trajetória, formação e projetos de Leônidas Costa." data-i18n-content="metaDescription" />
+  <title data-i18n-title="pageTitle">Leônidas Costa</title>
   <link rel="stylesheet" href="css/style.css" />
+  <script src="js/i18n.js" defer></script>
 </head>
 <body>
-  <!-- Acessibilidade: link para pular o menu e ir ao conteúdo -->
-  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <a class="skip" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
 
-  <!-- Cabeçalho com logo e navegação visível em todas as páginas -->
   <header class="site">
-    <div class="container inner">
-       <!-- Marca (logo + título do site) -->
-      <div class="brand"><div class="logo" aria-hidden="true"> </div> <!-- quadradinho colorido (logo) -->
-      <span>Leônidas • Site Pessoal</span> <!-- nome do site -->
-    </div> 
-
-      <!-- Navegação principal -->
-      <nav aria-label="principal">
+    <div class="container header-inner">
+      <a class="brand" href="#sobre" aria-label="Leônidas Costa, início" data-i18n-aria-label="brandLabel">
+        <span class="logo" aria-hidden="true">L</span>
+        <span>Leônidas Costa</span>
+      </a>
+      <nav aria-label="Navegação principal" data-i18n-aria-label="navLabel">
         <ul>
-          <!-- Link ativo (página atual) -->
-          <li><a href="index.html" class="active">Sobre mim</a></li>
-          <!-- Outros links do menu -->
-          <li><a href="formacao.html" class="">Formação</a></li>
-          <li><a href="portfolio.html" class="">Portfólio</a></li>
-          <li><a href="contato.html" class="">Contato</a></li>
+          <li><a href="#sobre" data-i18n="navAbout">Sobre</a></li>
+          <li><a href="#formacao" data-i18n="navEducation">Formação</a></li>
+          <li><a href="#projetos" data-i18n="navProjects">Projetos</a></li>
+          <li><a href="#contato" data-i18n="navContact">Contato</a></li>
+          <li class="language-switch" role="group" aria-label="Selecionar idioma / Choose language">
+            <button type="button" data-language="pt-BR" aria-pressed="true">PT-BR</button>
+            <button type="button" data-language="en" aria-pressed="false">EN</button>
+          </li>
         </ul>
       </nav>
-    
     </div>
   </header>
 
-  <!-- Conteúdo principal -->
   <main id="conteudo" class="container">
-    
-    <!-- Seção de apresentação -->
-    <section class="hero" aria-labelledby="intro-title">
-      <div class="hero-copy">
-        <span class="eyebrow">Um pouco sobre mim</span>
-        <h1 id="intro-title">Olá, eu sou o <span>Leônidas.</span></h1>
-        <p class="lead">Estudante de Engenharia de Software e Físico biomolecular.</p>
-        <a class="text-link" href="portfolio.html">Conheça alguns projetos <span aria-hidden="true">→</span></a>
+    <section class="hero" id="sobre" aria-labelledby="intro-title">
+      <div class="hero-card">
+        <span class="eyebrow" data-i18n="introEyebrow">Um pouco sobre mim</span>
+        <h1 id="intro-title"><span class="greeting" data-i18n="introGreeting">Olá, eu sou o</span> <span class="hero-name">Leônidas.</span></h1>
+        <p data-i18n="introText">Estudante de Engenharia de Software com foco em back-end Java. Venho da Física, onde pesquisei sistemas caóticos, e hoje levo essa curiosidade para resolver problemas com código.</p>
+        <p class="local">Monte Azul Paulista, SP</p>
+        <ul class="techs" aria-label="Tecnologias" data-i18n-aria-label="technologiesLabel">
+          <li>Java</li>
+          <li>Spring Boot</li>
+          <li>MySQL</li>
+          <li>APIs REST</li>
+        </ul>
+        <a class="button-link" href="#projetos" data-i18n="projectCta">Conheça meus projetos</a>
+      </div>
+    </section>
+
+    <section class="section" id="formacao" aria-labelledby="education-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="education-title" data-i18n="educationTitle">Formação</h2>
+        </div>
+        <p class="section-intro" data-i18n="educationIntro">Minha trajetória acadêmica e técnica.</p>
       </div>
 
-      <aside class="card summary-card">
-        <span class="eyebrow">Em poucas palavras</span>
-        <h2>Curiosidade que conecta áreas.</h2>
+      <div class="education-grid">
+        <article class="education-card">
+          <span class="card-marker" aria-hidden="true"></span>
+          <h3><span data-i18n="softwareTitle">Engenharia de Software</span> <span class="institution">· UNINTER</span></h3>
+          <p class="education-status"><em data-i18n="softwareStatus">Em andamento · 2 anos concluídos (início em 2025)</em></p>
+          <p data-i18n="softwareDescription">Foco em desenvolvimento back-end com Java, Spring Boot, APIs REST e bancos de dados relacionais (MySQL).</p>
+        </article>
+        <article class="education-card">
+          <span class="card-marker" aria-hidden="true"></span>
+          <h3><span data-i18n="physicsTitle">Física</span> <span class="institution">· UFSCar → USP</span></h3>
+          <p class="education-status"><em data-i18n="physicsStatus">Graduação incompleta · 2022 – 2025</em></p>
+          <p><strong data-i18n="physicsTransfer">UFSCar (2022 – 2023) e USP (2024 – 2025), por transferência.</strong><br><span data-i18n="physicsResearch">Pesquisa em topologia teórica na UFSCar e em sistemas caóticos e dinâmicos não lineares, com aplicações em redes neurais na USP.</span></p>
+        </article>
+        <article class="education-card">
+          <span class="card-marker" aria-hidden="true"></span>
+          <h3><span data-i18n="technicalTitle">Formação Técnica</span> <span class="institution">· ETEC</span></h3>
+          <p class="education-status"><em data-i18n="technicalStatus">Concluído · 2013 – 2015</em></p>
+          <p data-i18n="technicalDescription">Ensino Médio integrado ao Técnico em Informática para Internet. SQL, lógica de programação e desenvolvimento front-end.</p>
+        </article>
+      </div>
+
+      <aside class="languages-card" aria-labelledby="languages-title">
+        <h3 id="languages-title" data-i18n="languagesTitle">Idiomas</h3>
         <ul>
-          <li><span class="summary-label">Localização</span>Monte Azul Paulista/SP, Brasil</li>
-          <li><span class="summary-label">Interesses</span>Java, Spring Boot, Neurôciencia.</li>
-          <li><span class="summary-label">Idiomas</span>Português e inglês</li>
+          <li><span data-i18n="portuguese">Português</span><span data-i18n="native">Nativo</span></li>
+          <li><span data-i18n="english">Inglês</span><span data-i18n="englishLevel">Leitura de documentação e textos técnicos</span></li>
+          <li><span data-i18n="spanish">Espanhol</span><span data-i18n="basic">Básico</span></li>
         </ul>
       </aside>
     </section>
 
-    <section class="section interests" aria-labelledby="interests-title">
+    <section class="section projects-section" id="projetos" aria-labelledby="projects-title">
       <div class="section-heading">
         <div>
-          <h2 id="interests-title">O que me inspira</h2>
+          <h2 id="projects-title" data-i18n="projectsTitle">Projetos</h2>
         </div>
-        <span class="badge">Hobbies & interesses</span>
+        <p class="section-intro" data-i18n="projectsIntro">Alguns projetos e tecnologias que venho explorando.</p>
       </div>
-      <div class="grid interests-grid">
-        <article class="feature">
-          <h3>Ciência & Curiosidade</h3>
-          <p>Neurociência e comportamento humano.</p>
+
+      <div class="project-grid">
+        <article class="project-card">
+          <span class="card-marker" aria-hidden="true"></span>
+          <h3 data-i18n="baoziTitle">Baozi Store - API de Loja</h3>
+          <p data-i18n="baoziDescription">API desenvolvida com Java e Spring Boot, utilizando arquitetura MVC. Implementação de CRUD completo para gerenciamento de clientes, produtos e pedidos.</p>
+          <div class="project-image-frame">
+            <img class="project-image" src="img/baozi-store.png" alt="Captura do Postman listando produtos da API Baozi Store." data-i18n-alt="baoziImageAlt" />
+          </div>
+          <a class="project-repository" href="https://github.com/leonidassc/baozi-store-api" target="_blank" rel="noopener noreferrer" data-i18n="burgerRepository">Repositório no GitHub ↗</a>
+          <div class="technology">
+            <h4 data-i18n="technologies">Tecnologias</h4>
+            <p>Java · Spring Boot · MySQL · MVC · REST</p>
+          </div>
         </article>
-        <article class="feature">
-          <h3>Gastronomia</h3>
-          <p>Culinária, alimentação e cultura gastronômica.</p>
+        <article class="project-card">
+          <span class="card-marker" aria-hidden="true"></span>
+          <h3 data-i18n="cofrinhoTitle">Cofrinho - Gerenciador de Moedas</h3>
+          <p data-i18n="cofrinhoDescription">Aplicação desenvolvida em Java utilizando Programação Orientada a Objetos (POO), permitindo adicionar e remover moedas, consultar valores armazenados e realizar conversões entre Real, Dólar e Euro.</p>
+          <div class="project-image-frame">
+            <img class="project-image" src="img/cofrinho.png" alt="Captura do terminal do Cofrinho de Moedas mostrando o menu e os totais por moeda." data-i18n-alt="cofrinhoImageAlt" />
+          </div>
+          <a class="project-repository" href="https://github.com/leonidassc/cofrinho-de-moedas" target="_blank" rel="noopener noreferrer" data-i18n="burgerRepository">Repositório no GitHub ↗</a>
+          <div class="technology">
+            <h4 data-i18n="technologies">Tecnologias</h4>
+            <p>Java · POO</p>
+          </div>
         </article>
-        <article class="feature">
-          <h3>Jogos & RPG</h3>
-          <p>RPG de mesa, videogames e fantasia.</p>
+        <article class="project-card">
+          <span class="card-marker" aria-hidden="true"></span>
+          <h3 data-i18n="luminiTitle">Lumini - Plataforma de Aprendizagem Gamificada</h3>
+          <p data-i18n="luminiDescription">Projeto colaborativo voltado à gamificação do ensino de Matemática e Física, tornando o aprendizado mais dinâmico por meio de recursos interativos.</p>
+          <p data-i18n="luminiBackend">Backend desenvolvido com Java e Spring Boot, utilizando MySQL e arquitetura baseada em Clean Architecture.</p>
+          <div class="technology">
+            <h4 data-i18n="technologies">Tecnologias</h4>
+            <p>Java 25 · Spring Boot 4 · MySQL · Gradle · JUnit · Lombok</p>
+          </div>
         </article>
-        <article class="feature">
-          <h3>Movimento & Bem-estar</h3>
-          <p>Corridas, caminhadas e exercícios físicos.</p>
+        <article class="project-card">
+          <span class="card-marker" aria-hidden="true"></span>
+          <h3 data-i18n="burgerTitle">Burger Rush - Jogo 2D</h3>
+          <p data-i18n="burgerDescription">Jogo desenvolvido em Python no qual o jogador precisa coletar alimentos enquanto evita inimigos que se movimentam pelo cenário.</p>
+          <div class="project-image-frame">
+            <img class="project-image" src="img/burger-rush.gif" alt="GIF animado do jogo Burger Rush, com alimentos e inimigos sobre um cenário de nuvens." data-i18n-alt="burgerImageAlt" />
+          </div>
+          <a class="project-repository" href="https://github.com/leonidassc/joguinho" target="_blank" rel="noopener noreferrer" data-i18n="burgerRepository">Repositório no GitHub ↗</a>
+          <div class="technology">
+            <h4 data-i18n="technologies">Tecnologias</h4>
+            <p>Python</p>
+          </div>
+        </article>
+        <article class="project-card">
+          <span class="card-marker" aria-hidden="true"></span>
+          <h3 data-i18n="kinuTitle">KINU - Cozinha Japonesa</h3>
+          <p data-i18n="kinuDescription">Site de um restaurante japonês fictício, com cardápio, sacola, temas claro e escuro e login simulado. É a recriação do meu TCC da ETEC, apresentado em 2015.</p>
+          <div class="project-image-frame">
+            <img class="project-image" src="img/kinu-cozinha-japonesa.png" alt="Página inicial do site KINU - Cozinha Japonesa no tema escuro." data-i18n-alt="kinuImageAlt" />
+          </div>
+          <a class="project-repository" href="https://github.com/leonidassc/kinu" target="_blank" rel="noopener noreferrer" data-i18n="burgerRepository">Repositório no GitHub ↗</a>
+          <a class="project-repository" href="https://leonidassc.github.io/kinu/" target="_blank" rel="noopener noreferrer" data-i18n="kinuLiveSite">Ver o site no ar ↗</a>
+          <div class="technology">
+            <h4 data-i18n="technologies">Tecnologias</h4>
+            <p>HTML5 · CSS3 · JavaScript</p>
+          </div>
         </article>
       </div>
     </section>
-  
+
+    <section class="section contact-section" id="contato" aria-labelledby="contact-title">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow" data-i18n="contactEyebrow">Entre em contato</span>
+          <h2 id="contact-title" data-i18n="contactTitle">Contato</h2>
+        </div>
+        <p class="section-intro" data-i18n="contactIntro">Vamos conversar?</p>
+      </div>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/leonidas-costa/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="https://github.com/leonidassc" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </section>
   </main>
 
-  <!-- Rodapé -->
   <footer>
-    © 2026 • Leônidas
+    <div class="container">© 2026 · Leônidas Costa</div>
   </footer>
 </body>
 </html>
