@@ -1,0 +1,357 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script>
+<title>Leônidas · Desenvolvedor Back-end Java</title>
+<meta name="description" content="Portfólio de Leônidas, estudante de Engenharia de Software com foco em back-end Java e Spring Boot.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://leonidassc.github.io/">
+<meta property="og:title" content="Leônidas · Desenvolvedor Back-end Java">
+<meta property="og:description" content="Portfólio de Leônidas, estudante de Engenharia de Software com foco em back-end Java e Spring Boot.">
+<meta property="og:image" content="https://leonidassc.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header><nav class="wrap">
+  <a class="logo" href="#top"><i>L</i><span>Leônidas</span></a>
+  <div class="links">
+    <a href="#sobre" data-i18n="nav_about">Sobre</a>
+    <a href="#projetos" data-i18n="nav_projects">Projetos</a>
+    <a href="#demos" data-i18n="nav_demos">Demonstrações</a>
+    <a href="#formacao" data-i18n="nav_edu">Formação</a>
+    <a href="#contato" data-i18n="nav_contact">Contato</a>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button data-l="pt" class="on">PT</button><button data-l="en">EN</button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" data-i18n-aria="menu_btn"><i aria-hidden="true"></i></button>
+  </div>
+  <div class="mnav" id="mobileMenu" hidden>
+    <a href="#sobre" data-i18n="nav_about">Sobre</a>
+    <a href="#projetos" data-i18n="nav_projects">Projetos</a>
+    <a href="#demos" data-i18n="nav_demos">Demonstrações</a>
+    <a href="#formacao" data-i18n="nav_edu">Formação</a>
+    <a href="#contato" data-i18n="nav_contact">Contato</a>
+  </div>
+</nav></header>
+
+<main id="top">
+<!-- SOBRE (abertura) -->
+<section class="hero" id="sobre"><div class="wrap">
+  <div>
+    <h1 data-i18n-html="h1">Desenvolvedor <em>Back-end Java</em></h1>
+    <p class="lead" data-i18n="lead">Estudante de Engenharia de Software com foco em desenvolvimento back-end. Construo APIs REST com Java e Spring Boot, com persistência em MySQL.</p>
+    <div class="tiles">
+      <div class="tile"><b>Java</b><span data-i18n="t1">Linguagem</span></div>
+      <div class="tile"><b>Spring Boot</b><span data-i18n="t2">Framework</span></div>
+      <div class="tile"><b>MySQL</b><span data-i18n="t3">Banco relacional</span></div>
+      <div class="tile"><b>APIs REST</b><span data-i18n="t4">API web</span></div>
+    </div>
+    <div class="btns">
+      <a class="btn fill" href="#projetos" data-i18n="cta1">Ver projetos</a>
+      <a class="btn fill" href="#contato" data-i18n="cta2">Contato</a>
+      <a class="btn fill cv-toggle" id="cvBtn" href="leonidas.pdf" target="_blank" rel="noopener" aria-expanded="false" aria-controls="cvPanel"><span class="t-o" data-i18n="cta3">Currículo</span><span class="t-c" data-i18n="cv_close">Fechar currículo</span></a>
+    </div>
+    <div class="cv-panel" id="cvPanel" hidden>
+      <a class="cv-img" href="leonidas.pdf" target="_blank" rel="noopener"><img id="cvImg" data-src="img/cv-pt.png" width="1489" height="2105" alt="Currículo de Leônidas em PDF"></a>
+      <iframe id="cvFrame" data-src="leonidas.pdf#navpanes=0&amp;view=FitH" title="Currículo de Leônidas em PDF" data-i18n-title="cv_title"></iframe>
+      <div class="btns">
+        <a class="btn fill" href="leonidas.pdf" target="_blank" rel="noopener" data-i18n="cv_tab">Abrir PDF em nova aba</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- PROJETOS -->
+<section id="projetos"><div class="wrap">
+  <div class="eyebrow rv" data-i18n="nav_projects">Projetos</div>
+  <h2 class="rv" data-i18n="proj_t">Projetos em Java</h2>
+
+  <div class="grid">
+    <article class="card rv">
+      <div class="slot" data-img="baozi" data-alt="Postman: GET /produtos retornando 200 com os produtos cadastrados" data-alt-en="Postman: GET /produtos returning 200 with the registered products"></div>
+      <h3><small>API REST</small>Baozi Store</h3>
+      <p data-i18n="p1">API desenvolvida com Java e Spring Boot, utilizando arquitetura MVC. Implementação de CRUD completo para gerenciamento de clientes, produtos e pedidos.</p>
+      <div class="tech"><span>Java</span><span>Spring Boot</span><span>MySQL</span><span>MVC</span><span>REST</span></div>
+      <div class="act"><a data-link="baozi_gh" href="#">GitHub ↗</a></div>
+    </article>
+
+    <article class="card rv">
+      <div class="slot" data-img="lumini" data-alt="Lumini"></div>
+      <h3><small data-i18n="p2k">Projeto colaborativo</small>Lumini</h3>
+      <p data-i18n="p2">Projeto colaborativo voltado à gamificação do ensino de Matemática e Física, tornando o aprendizado mais dinâmico por meio de recursos interativos. Backend desenvolvido com Java e Spring Boot, utilizando MySQL e arquitetura baseada em Clean Architecture.</p>
+      <div class="tech"><span>Java 25</span><span>Spring Boot 4</span><span>MySQL</span><span>Gradle</span><span>Lombok</span></div>
+      <div class="act"><a data-link="lumini_gh" href="#">GitHub ↗</a></div>
+    </article>
+
+    <article class="card rv">
+      <div class="slot" data-img="cofrinho" data-alt="Cofrinho"></div>
+      <h3><small>POO</small>Cofrinho</h3>
+      <p data-i18n="p3">Aplicação desenvolvida em Java utilizando Programação Orientada a Objetos (POO), permitindo adicionar e remover moedas, consultar valores armazenados e converter o total para Real com taxas fixas de Dólar e Euro.</p>
+      <div class="tech"><span>Java</span><span>POO</span></div>
+      <div class="act"><a data-link="cofrinho_gh" href="#">GitHub ↗</a></div>
+    </article>
+  </div>
+
+  <h3 class="more rv" data-i18n="more_t">Outros projetos</h3>
+  <div class="grid grid-more">
+    <article class="card rv">
+      <div class="slot" data-img="burger" data-alt="Burger Rush"></div>
+      <h3><small data-i18n="p4k">Jogo 2D</small>Burger Rush</h3>
+      <p data-i18n="p4">Jogo 2D desenvolvido em Python com Pygame como trabalho acadêmico. O jogador precisa coletar 10 itens enquanto evita inimigos que se movimentam pelo cenário.</p>
+      <div class="tech"><span>Python</span></div>
+      <div class="act"><a data-link="burger_gh" href="#">GitHub ↗</a></div>
+    </article>
+
+    <article class="card rv">
+      <div class="slot" data-img="kinu" data-alt="KINU"></div>
+      <h3><small>Front-end</small>KINU · <span data-i18n="p5t">Cozinha Japonesa</span></h3>
+      <p data-i18n="p5">Site de um restaurante japonês fictício, com cardápio, sacola, temas claro e escuro e login simulado. É a recriação do meu TCC da ETEC, apresentado em 2015.</p>
+      <div class="tech"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
+      <div class="act"><a data-link="kinu_gh" href="#">GitHub ↗</a><a data-link="kinu_site" href="#" data-i18n="site">Ver site ↗</a></div>
+    </article>
+
+    <article class="card rv">
+      <div class="slot" data-img="amora" data-alt="Casa Amora"></div>
+      <h3><small data-i18n="p6k">Protótipo</small>Casa Amora</h3>
+      <p data-i18n="p6">Protótipo de site para um espaço de manicure, com apresentação de profissionais e serviços, consulta de horários e fluxo de agendamento por profissional e serviço. Desenvolvido com HTML5, CSS3 e JavaScript, utilizando localStorage para armazenamento dos dados no navegador.</p>
+      <div class="status" data-i18n="p6s">● Protótipo demonstrativo</div>
+      <div class="tech"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
+      <div class="act"><a data-link="amora_gh" href="#">GitHub ↗</a><a data-link="amora_site" href="#" data-i18n="site">Ver site ↗</a></div>
+    </article>
+  </div>
+
+</div></section>
+
+<!-- DEMONSTRAÇÕES -->
+<section id="demos"><div class="wrap">
+  <div class="eyebrow rv" data-i18n="nav_demos">Demonstrações</div>
+  <h2 class="rv" data-i18n="demo_t">Teste na prática</h2>
+  <p class="lead rv" data-i18n="demo_s">Simulações interativas que rodam no navegador. Abra a que quiser explorar.</p>
+  <div class="demo">
+    <div class="demo-bar rv">
+      <div class="demo-txt">
+        <div class="bz-kicker" data-i18n="dk1"></div>
+        <h3>Baozi Store</h3>
+        <p data-i18n="dd1"></p>
+      </div>
+      <button class="btn fill demo-toggle" type="button" aria-expanded="false" aria-controls="baozi-demo"><span class="t-o" data-i18n="demo_open">Testar simulação</span><span class="t-c" data-i18n="demo_close">Recolher simulação</span></button>
+    </div>
+  </div>
+  <!-- Mini API do Baozi Store: simulação no navegador -->
+  <div class="bz rv" id="baozi-demo" hidden>
+    <div class="bz-head">
+      <div>
+        <div class="bz-kicker" data-bz="kicker"></div>
+        <h3 data-bz="title"></h3>
+      </div>
+      <div class="act"><a data-link="baozi_gh" href="#" data-bz="code"></a></div>
+    </div>
+    <p class="bz-note" role="note"><b data-bz="noteB"></b> <span data-bz="note"></span></p>
+    <div class="bz-grid">
+      <div>
+        <p class="bz-lab" data-bz="lRes"></p>
+        <div class="bz-seg" id="bzRes"></div>
+        <p class="bz-lab" data-bz="lOp"></p>
+        <div class="bz-seg" id="bzOps"></div>
+        <div class="bz-idbox" id="bzIdBox">
+          <label class="bz-lab" for="bzId" data-bz="lId"></label>
+          <input id="bzId" type="number" step="1" value="1">
+        </div>
+        <div id="bzFieldsBox">
+          <p class="bz-lab" data-bz="lBody"></p>
+          <div id="bzFields"></div>
+        </div>
+        <div class="bz-actions">
+          <button class="btn fill" id="bzSend" type="button" data-bz="send"></button>
+          <button class="bz-link" id="bzReset" type="button" data-bz="reset"></button>
+        </div>
+        <p class="bz-msg" id="bzMsg" role="status" aria-live="polite"></p>
+        <p class="sr-only" id="bzLive" role="status" aria-live="polite" aria-atomic="true"></p>
+        <p class="bz-lab" data-bz="lReq"></p>
+        <pre class="bz-code" id="bzReq"></pre>
+        <p class="bz-lab" data-bz="lResp"></p>
+        <div class="bz-status" id="bzStatus"></div>
+        <pre class="bz-code" id="bzResp"></pre>
+      </div>
+      <div>
+        <p class="bz-lab" data-bz="lFlow"></p>
+        <div class="bz-flow" id="bzFlow">
+          <div class="bz-n" data-n="client"><b data-bz="nClient"></b><small>HTTP + JSON</small></div>
+          <span class="bz-ar" aria-hidden="true">→</span>
+          <div class="bz-n" data-n="controller"><b id="nCtrl"></b><small>Controller</small></div>
+          <span class="bz-ar" aria-hidden="true">→</span>
+          <div class="bz-n" data-n="repository"><b id="nRepo"></b><small>Repository</small></div>
+          <span class="bz-ar" aria-hidden="true">→</span>
+          <div class="bz-n" data-n="mysql"><b id="nDb"></b><small>MySQL</small></div>
+        </div>
+        <div class="bz-flow bz-model">
+          <div class="bz-n" data-n="model"><b id="nModel"></b><small>Model</small></div>
+          <span class="bz-cap" data-bz="modelCap"></span>
+        </div>
+        <ol class="bz-steps" id="bzSteps"></ol>
+        <p class="bz-lab bz-lab2" data-bz="lTbl"></p>
+        <div class="bz-tblwrap"><table class="bz-tbl" id="bzTbl"></table></div>
+      </div>
+    </div>
+  </div>
+  <div class="demo">
+    <div class="demo-bar rv">
+      <div class="demo-txt">
+        <div class="bz-kicker" data-i18n="dk2"></div>
+        <h3>Lumini</h3>
+        <p data-i18n="dd2"></p>
+      </div>
+      <button class="btn fill demo-toggle" type="button" aria-expanded="false" aria-controls="lumini-demo"><span class="t-o" data-i18n="demo_open">Testar simulação</span><span class="t-c" data-i18n="demo_close">Recolher simulação</span></button>
+    </div>
+  <!-- Diagrama explorável do Lumini -->
+  <div class="bz lm rv" id="lumini-demo" hidden>
+    <div class="bz-head">
+      <div>
+        <div class="bz-kicker" data-lm="kicker"></div>
+        <h3 data-lm="title"></h3>
+      </div>
+      <div class="act"><a data-link="lumini_gh" href="#" data-lm="code"></a></div>
+    </div>
+    <p class="bz-note" role="note"><b data-lm="noteB"></b> <span data-lm="note"></span></p>
+    <p class="sr-only" id="lmLive" role="status" aria-live="polite" aria-atomic="true"></p>
+    <div class="lm-grid">
+      <div class="lm-left">
+        <p class="bz-lab" data-lm="lOp"></p>
+        <div class="bz-seg" id="lmOps"></div>
+        <div class="lm-route"><code id="lmRoute"></code><button class="bz-link" id="lmReplay" type="button" data-lm="replay"></button></div>
+        <div class="lm-stage" id="lmStage"></div>
+        <p class="bz-lab lm-lab2" data-lm="lSteps"></p>
+        <ol class="bz-steps lm-steps" id="lmSteps"></ol>
+      </div>
+      <aside class="lm-panel" id="lmPanel" role="region"></aside>
+    </div>
+  </div>
+  </div>
+  <div class="demo">
+    <div class="demo-bar rv">
+      <div class="demo-txt">
+        <div class="bz-kicker" data-i18n="dk3"></div>
+        <h3>Cofrinho</h3>
+        <p data-i18n="dd3"></p>
+      </div>
+      <button class="btn fill demo-toggle" type="button" aria-expanded="false" aria-controls="cofrinho-demo"><span class="t-o" data-i18n="demo_open">Testar simulação</span><span class="t-c" data-i18n="demo_close">Recolher simulação</span></button>
+    </div>
+  <!-- Simulação interativa do Cofrinho: Java reproduzido no navegador -->
+  <div class="bz cf rv" id="cofrinho-demo" hidden>
+    <div class="bz-head">
+      <div>
+        <div class="bz-kicker" data-cf="kicker"></div>
+        <h3 data-cf="title"></h3>
+      </div>
+      <div class="act"><a data-link="cofrinho_gh" href="#" data-cf="code"></a></div>
+    </div>
+    <p class="bz-note" role="note"><b data-cf="noteB"></b> <span data-cf="note"></span></p>
+    <p class="sr-only" id="cfLive" role="status" aria-live="polite" aria-atomic="true" lang="pt-BR"></p>
+    <div class="cf-grid">
+      <div>
+        <p class="bz-lab" data-cf="lMenu"></p>
+        <div class="bz-seg" id="cfMenu"></div>
+        <div class="cf-form" id="cfForm"></div>
+        <p class="bz-msg" id="cfMsg" role="status" aria-live="polite"></p>
+        <div class="bz-actions">
+          <button class="btn fill" id="cfExample" type="button" data-cf="example"></button>
+          <button class="bz-link" id="cfReset" type="button" data-cf="reset"></button>
+        </div>
+        <p class="bz-lab bz-lab2" data-cf="lCon"></p>
+        <pre class="bz-code cf-con" id="cfCon" tabindex="0" lang="pt-BR" role="region" data-cfa="aCon"></pre>
+        <p class="bz-lab bz-lab2" data-cf="lSteps"></p>
+        <ol class="bz-steps" id="cfSteps"></ol>
+      </div>
+      <aside class="cf-viz" id="cfViz" role="region" data-cfa="aViz">
+        <p class="bz-lab" data-cf="lViz"></p>
+        <span class="bz-cap" data-cf="vizNote"></span>
+        <p class="bz-lab" data-cf="lList"></p>
+        <ol class="cf-list" id="cfList"></ol>
+        <p class="bz-lab" data-cf="lHist"></p>
+        <ol class="cf-hist" id="cfHist"></ol>
+        <p class="bz-lab" data-cf="lCls"></p>
+        <div class="bz-flow cf-cls">
+          <div class="bz-n" data-n="main"><b>Principal</b></div>
+          <span class="bz-ar" aria-hidden="true">→</span>
+          <div class="bz-n" data-n="cof"><b>Cofrinho</b></div>
+          <div class="bz-n" data-n="ret"><b>RetiradaService</b></div>
+          <div class="bz-n" data-n="ext"><b>ExtratoService</b></div>
+        </div>
+        <div class="bz-flow cf-cls">
+          <div class="bz-n" data-n="moeda"><b>Moeda</b><small>abstract</small></div>
+          <span class="bz-ar" aria-hidden="true">◁</span>
+          <div class="bz-n" data-n="R"><b>Real</b><small>× 1,00</small></div>
+          <div class="bz-n" data-n="D"><b>Dólar</b><small>× 5,25</small></div>
+          <div class="bz-n" data-n="E"><b>Euro</b><small>× 5,65</small></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  </div>
+</div></section>
+
+<!-- FORMAÇÃO -->
+<section id="formacao"><div class="wrap">
+  <div class="eyebrow rv" data-i18n="nav_edu">Formação</div>
+  <h2 class="rv" data-i18n="edu_t">Minha trajetória</h2>
+  <div class="tl">
+    <div class="item rv">
+      <div class="when" data-i18n="e1w">Em andamento · desde 2025</div>
+      <div>
+        <h3>Engenharia de Software · UNINTER</h3>
+        <div class="sub" data-i18n="e1s">2 anos concluídos</div>
+        <p data-i18n="e1">Foco em desenvolvimento back-end com Java, Spring Boot, APIs REST e bancos de dados relacionais (MySQL).</p>
+      </div>
+    </div>
+    <div class="item rv">
+      <div class="when">2022 – 2025</div>
+      <div>
+        <h3>Física · UFSCar → USP</h3>
+        <div class="sub" data-i18n="e2s">UFSCar (2022–2024) e USP (2025), por transferência · Não concluído</div>
+        <p data-i18n="e2">Na USP, participei de uma iniciação científica voluntária sobre teoria do caos e sistemas dinâmicos não lineares, aplicados ao estudo de redes neurais biológicas. A pesquisa envolvia o potencial de ação neuronal e mecanismos biofísicos relacionados, como a bomba de sódio e potássio.</p>
+      </div>
+    </div>
+    <div class="item rv">
+      <div class="when">2013 – 2015</div>
+      <div>
+        <h3 data-i18n="e3t">Formação Técnica · ETEC</h3>
+        <div class="sub" data-i18n="e3s">Concluído</div>
+        <p data-i18n="e3">Ensino Médio integrado ao Técnico em Informática para Internet. SQL, lógica de programação e desenvolvimento front-end.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- CONTATO -->
+<section id="contato"><div class="wrap">
+  <div class="contact rv">
+    <div class="eyebrow" data-i18n="nav_contact">Contato</div>
+    <h2 data-i18n="c_t">Vamos conversar?</h2>
+    <p data-i18n="c_p">Estou em busca de oportunidades em desenvolvimento back-end Java. Me chame por onde preferir.</p>
+    <div class="btns" id="contact-btns" style="justify-content:center">
+      <a class="btn" data-link="linkedin" href="#">LinkedIn</a>
+      <a class="btn" data-link="github" href="#">GitHub</a>
+      <a class="btn" data-link="email" href="#">leonidascostadev@gmail.com</a>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer>© <span id="yr"></span> Leônidas · Monte Azul Paulista, SP</footer>
+
+<script src="js/config.js"></script>
+<script src="js/pt-en.js"></script>
+<script src="js/interface.js"></script>
+<script src="js/baozi-demo.js"></script>
+<script src="js/lumini-demo.js"></script>
+<script src="js/cofrinho-demo.js"></script>
+</body>
+</html>
