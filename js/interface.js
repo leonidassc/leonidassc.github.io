@@ -19,12 +19,17 @@
   /* Tab para fora do cabeçalho fecha o painel */
   head.addEventListener("focusout",e=>{if(isOpen()&&e.relatedTarget&&!head.contains(e.relatedTarget))set(false)});
   /* ao ampliar a janela, o menu mobile deixa de existir */
-  matchMedia("(min-width:761px)").addEventListener("change",e=>{if(e.matches)set(false)});
+  matchMedia("(min-width:821px)").addEventListener("change",e=>{if(e.matches)set(false)});
 })();
 
 /* ====== reveal ====== */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+document.querySelectorAll(".rv").forEach(e=>{
+  if(e.getBoundingClientRect().top<innerHeight)e.classList.add("in"); /* o que já está na tela não pisca */
+  io.observe(e);
+});
+/* só agora o CSS pode esconder o que ainda vai aparecer: se o script falhar antes, tudo fica visível */
+document.documentElement.classList.add("js");
 
 /* ====== tilt suave nos cards ====== */
 if(matchMedia("(hover:hover)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
@@ -62,16 +67,16 @@ document.querySelectorAll(".demo-toggle").forEach(b=>b.addEventListener("click",
   if(open)window.dispatchEvent(new Event("resize"));
 }));
 
-/* currículo: painel na própria página. Telas largas mostram o PDF; até 768px, uma imagem dele,
-   porque celulares não exibem PDF em iframe de forma confiável */
+/* currículo: painel na própria página. Computador com mouse mostra o PDF; telas de toque e até 768px,
+   uma imagem dele, porque celulares e tablets não exibem PDF em iframe de forma confiável */
 (()=>{
   const btn=document.getElementById("cvBtn"),panel=document.getElementById("cvPanel"),img=document.getElementById("cvImg");
   let frame=document.getElementById("cvFrame");
-  const hero=btn.closest(".hero"),narrow=matchMedia("(max-width:768px)");
+  const hero=btn.closest(".hero"),useImg=matchMedia("(max-width:768px), (pointer:coarse)");
   let isOpen=false;
   /* carrega só o que a largura atual mostra, e só depois que o painel é aberto */
   function load(){
-    if(narrow.matches){
+    if(useImg.matches){
       if(img.getAttribute("src")!==img.dataset.src)img.src=img.dataset.src;
     }else if(frame.getAttribute("src")!==frame.dataset.src){
       if(!frame.getAttribute("src")){frame.src=frame.dataset.src;return}
@@ -97,9 +102,11 @@ document.querySelectorAll(".demo-toggle").forEach(b=>b.addEventListener("click",
   });
   document.addEventListener("keydown",e=>{
     if(e.key!=="Escape"||!isOpen)return;
+    const a=document.activeElement;
+    if(a!==btn&&!panel.contains(a))return; /* Esc em outra parte da página não mexe no currículo */
     setOpen(false);btn.focus();
   });
-  narrow.addEventListener("change",()=>{if(isOpen)load()});
+  useImg.addEventListener("change",()=>{if(isOpen)load()});
 
   /* um currículo por idioma */
   function cvLang(){

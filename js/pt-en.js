@@ -1,6 +1,6 @@
 /* ====== i18n ====== */
 const T={
-pt:{nav_demos:"Demonstrações",demo_t:"Teste na prática",demo_s:"Simulações interativas que rodam no navegador. Abra a que quiser explorar.",demo_open:"Testar simulação",demo_close:"Recolher simulação",dk1:"Simulação · API REST",dd1:"Faça requisições a uma mini API e acompanhe o caminho até o banco de dados.",dk2:"Diagrama interativo",dd2:"Explore o diagrama da arquitetura e clique nos componentes para ver os detalhes.",dk3:"Simulação · Java",dd3:"Adicione moedas, veja o total convertido para Real e simule retiradas.",nav_projects:"Projetos",nav_about:"Sobre",nav_edu:"Formação",nav_contact:"Contato",menu_btn:"Menu de navegação",
+pt:{nav_demos:"Demonstrações",demo_t:"Teste na prática",demo_s:"Simulações interativas que rodam no navegador.",demo_open:"Testar simulação",demo_close:"Recolher simulação",dk1:"Simulação · API REST",dd1:"Faça requisições a uma mini API e acompanhe o caminho até o banco de dados.",dk2:"Diagrama interativo",dd2:"Explore o diagrama da arquitetura e clique nos componentes para ver os detalhes.",dk3:"Simulação · Java",dd3:"Adicione moedas, veja o total convertido para Real e simule retiradas.",nav_projects:"Projetos",nav_about:"Sobre",nav_edu:"Formação",nav_contact:"Contato",menu_btn:"Menu de navegação",
 cta3:"Currículo",cv_close:"Fechar currículo",cv_tab:"Abrir PDF em nova aba",cv_title:"Currículo de Leônidas em PDF",t1:"Linguagem",t2:"Framework",t3:"Banco relacional",t4:"API web",more_t:"Outros projetos",api_p:"APIs REST",api_s:"API REST",oop:"POO",proj_k:"Portfólio",
 h1:"Desenvolvedor <em>Back-end Java</em>",
 lead:"Estudante de Engenharia de Software com foco em desenvolvimento back-end. Construo APIs REST com Java e Spring Boot, com persistência em MySQL.",
@@ -16,7 +16,7 @@ edu_t:"Minha trajetória",e1w:"Em andamento · desde 2025",e1s:"2 anos concluíd
 e2s:"UFSCar (2022–2024) e USP (2025), por transferência · Não concluído",e2:"Na USP, participei de uma iniciação científica voluntária sobre teoria do caos e sistemas dinâmicos não lineares, aplicados ao estudo de redes neurais biológicas. A pesquisa envolvia o potencial de ação neuronal e mecanismos biofísicos relacionados, como a bomba de sódio e potássio.",
 e3t:"Formação Técnica · ETEC",e3s:"Concluído",e3:"Ensino Médio integrado ao Técnico em Informática para Internet. SQL, lógica de programação e desenvolvimento front-end.",
 c_t:"Vamos conversar?",c_p:"Estou em busca de oportunidades em desenvolvimento back-end Java. Me chame por onde preferir."},
-en:{nav_demos:"Demos",demo_t:"Try it out",demo_s:"Interactive simulations that run in the browser. Open the one you want to explore.",demo_open:"Try the simulation",demo_close:"Collapse simulation",dk1:"Simulation · REST API",dd1:"Send requests to a mini API and follow the path down to the database.",dk2:"Interactive diagram",dd2:"Explore the architecture diagram and click the components to see the details.",dk3:"Simulation · Java",dd3:"Add coins, see the total converted to Real and simulate withdrawals.",nav_projects:"Projects",nav_about:"About",nav_edu:"Education",nav_contact:"Contact",menu_btn:"Navigation menu",
+en:{nav_demos:"Demos",demo_t:"Try it out",demo_s:"Interactive simulations that run in the browser.",demo_open:"Try the simulation",demo_close:"Collapse simulation",dk1:"Simulation · REST API",dd1:"Send requests to a mini API and follow the path down to the database.",dk2:"Interactive diagram",dd2:"Explore the architecture diagram and click the components to see the details.",dk3:"Simulation · Java",dd3:"Add coins, see the total converted to Real and simulate withdrawals.",nav_projects:"Projects",nav_about:"About",nav_edu:"Education",nav_contact:"Contact",menu_btn:"Navigation menu",
 h1:"Java <em>Back-end Developer</em>",
 lead:"Software Engineering student focused on back-end development. I build REST APIs with Java and Spring Boot, with MySQL persistence.",
 cta1:"View projects",cta2:"Contact",cta3:"CV",cv_close:"Close CV",cv_tab:"Open PDF in new tab",cv_title:"Leônidas's CV in PDF",t1:"Language",t2:"Framework",t3:"Relational database",t4:"Web API",more_t:"Other projects",api_p:"REST APIs",api_s:"REST API",oop:"OOP",proj_k:"Portfolio",
@@ -45,5 +45,6 @@ function setLang(l){
 }
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 let saved="pt";try{saved=localStorage.getItem("lang")||(navigator.language.startsWith("pt")?"pt":"en")}catch(e){}
+if(saved!=="en")saved="pt"; /* valor desconhecido no navegador cai em português */
 setLang(saved);
 document.getElementById("yr").textContent=new Date().getFullYear();

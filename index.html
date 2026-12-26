@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.classList.add("js")</script>
 <title>Leônidas · Desenvolvedor Back-end Java</title>
 <meta name="description" content="Portfólio de Leônidas, estudante de Engenharia de Software com foco em back-end Java e Spring Boot.">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -85,20 +84,20 @@
     </article>
 
     <article class="card rv">
+      <div class="slot" data-img="cofrinho" data-alt="Cofrinho de Moedas"></div>
+      <h3><small data-i18n="oop">POO</small>Cofrinho de Moedas</h3>
+      <p data-i18n="p3">Aplicação desenvolvida em Java utilizando Programação Orientada a Objetos (POO), permitindo adicionar e remover moedas, consultar valores armazenados e converter o total para Real com taxas fixas de Dólar e Euro.</p>
+      <div class="tech"><span>Java 25</span><span data-i18n="oop">POO</span></div>
+      <div class="act"><a data-link="cofrinho_gh" href="#">GitHub ↗</a></div>
+    </article>
+
+    <article class="card rv">
       <div class="slot" data-img="lumini" data-alt="Lumini"></div>
       <h3><small data-i18n="p2k">Projeto colaborativo</small>Lumini</h3>
       <p data-i18n="p2">Back-end de uma plataforma de aprendizagem de Matemática e Física. Hoje é uma API REST em camadas, inspirada em Clean Architecture, para cadastrar, listar e consultar aulas por ID, com Spring Boot e MySQL. O objetivo é tornar o ensino mais dinâmico com gamificação.</p>
       <div class="status" data-i18n="p2s">● Em desenvolvimento</div>
       <div class="tech"><span>Java 25</span><span>Spring Boot 4</span><span>MySQL</span><span>Gradle</span><span>Lombok</span></div>
       <div class="act"><a data-link="lumini_gh" href="#">GitHub ↗</a></div>
-    </article>
-
-    <article class="card rv">
-      <div class="slot" data-img="cofrinho" data-alt="Cofrinho de Moedas"></div>
-      <h3><small data-i18n="oop">POO</small>Cofrinho de Moedas</h3>
-      <p data-i18n="p3">Aplicação desenvolvida em Java utilizando Programação Orientada a Objetos (POO), permitindo adicionar e remover moedas, consultar valores armazenados e converter o total para Real com taxas fixas de Dólar e Euro.</p>
-      <div class="tech"><span>Java 25</span><span data-i18n="oop">POO</span></div>
-      <div class="act"><a data-link="cofrinho_gh" href="#">GitHub ↗</a></div>
     </article>
   </div>
 
@@ -136,7 +135,7 @@
 <section id="demos"><div class="wrap">
   <div class="eyebrow rv" data-i18n="nav_demos">Demonstrações</div>
   <h2 class="rv" data-i18n="demo_t">Teste na prática</h2>
-  <p class="lead rv" data-i18n="demo_s">Simulações interativas que rodam no navegador. Abra a que quiser explorar.</p>
+  <p class="lead rv" data-i18n="demo_s">Simulações interativas que rodam no navegador.</p>
   <div class="demo">
     <div class="demo-bar rv">
       <div class="demo-txt">
@@ -207,39 +206,6 @@
   <div class="demo">
     <div class="demo-bar rv">
       <div class="demo-txt">
-        <div class="bz-kicker" data-i18n="dk2"></div>
-        <h3>Lumini</h3>
-        <p data-i18n="dd2"></p>
-      </div>
-      <button class="btn fill demo-toggle" type="button" aria-expanded="false" aria-controls="lumini-demo"><span class="t-o" data-i18n="demo_open">Testar simulação</span><span class="t-c" data-i18n="demo_close">Recolher simulação</span></button>
-    </div>
-  <!-- Diagrama explorável do Lumini -->
-  <div class="bz lm rv" id="lumini-demo" hidden>
-    <div class="bz-head">
-      <div>
-        <div class="bz-kicker" data-lm="kicker"></div>
-        <h3 data-lm="title"></h3>
-      </div>
-      <div class="act"><a data-link="lumini_gh" href="#" data-lm="code"></a></div>
-    </div>
-    <p class="bz-note" role="note"><b data-lm="noteB"></b> <span data-lm="note"></span></p>
-    <p class="sr-only" id="lmLive" role="status" aria-live="polite" aria-atomic="true"></p>
-    <div class="lm-grid">
-      <div class="lm-left">
-        <p class="bz-lab" data-lm="lOp"></p>
-        <div class="bz-seg" id="lmOps"></div>
-        <div class="lm-route"><code id="lmRoute"></code><button class="bz-link" id="lmReplay" type="button" data-lm="replay"></button></div>
-        <div class="lm-stage" id="lmStage"></div>
-        <p class="bz-lab lm-lab2" data-lm="lSteps"></p>
-        <ol class="bz-steps lm-steps" id="lmSteps"></ol>
-      </div>
-      <aside class="lm-panel" id="lmPanel" role="region"></aside>
-    </div>
-  </div>
-  </div>
-  <div class="demo">
-    <div class="demo-bar rv">
-      <div class="demo-txt">
         <div class="bz-kicker" data-i18n="dk3"></div>
         <h3>Cofrinho de Moedas</h3>
         <p data-i18n="dd3"></p>
@@ -295,6 +261,39 @@
           <div class="bz-n" data-n="E"><b>Euro</b><small>× 5,65</small></div>
         </div>
       </aside>
+    </div>
+  </div>
+  </div>
+  <div class="demo">
+    <div class="demo-bar rv">
+      <div class="demo-txt">
+        <div class="bz-kicker" data-i18n="dk2"></div>
+        <h3>Lumini</h3>
+        <p data-i18n="dd2"></p>
+      </div>
+      <button class="btn fill demo-toggle" type="button" aria-expanded="false" aria-controls="lumini-demo"><span class="t-o" data-i18n="demo_open">Testar simulação</span><span class="t-c" data-i18n="demo_close">Recolher simulação</span></button>
+    </div>
+  <!-- Diagrama explorável do Lumini -->
+  <div class="bz lm rv" id="lumini-demo" hidden>
+    <div class="bz-head">
+      <div>
+        <div class="bz-kicker" data-lm="kicker"></div>
+        <h3 data-lm="title"></h3>
+      </div>
+      <div class="act"><a data-link="lumini_gh" href="#" data-lm="code"></a></div>
+    </div>
+    <p class="bz-note" role="note"><b data-lm="noteB"></b> <span data-lm="note"></span></p>
+    <p class="sr-only" id="lmLive" role="status" aria-live="polite" aria-atomic="true"></p>
+    <div class="lm-grid">
+      <div class="lm-left">
+        <p class="bz-lab" data-lm="lOp"></p>
+        <div class="bz-seg" id="lmOps"></div>
+        <div class="lm-route"><code id="lmRoute"></code><button class="bz-link" id="lmReplay" type="button" data-lm="replay"></button></div>
+        <div class="lm-stage" id="lmStage"></div>
+        <p class="bz-lab lm-lab2" data-lm="lSteps"></p>
+        <ol class="bz-steps lm-steps" id="lmSteps"></ol>
+      </div>
+      <aside class="lm-panel" id="lmPanel" role="region"></aside>
     </div>
   </div>
   </div>
