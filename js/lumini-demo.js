@@ -17,17 +17,17 @@
       legFlow:"chamada entre camadas",legUse:"usa o modelo / a entidade",
       domCap:"modelo independente de persistência",
       lResp:"Responsabilidade",lCls:"Classes",lUses:"Usa",lUsedBy:"Usado por",lCode:"Trecho do código",
-      none:"nenhum componente do projeto",hint:"Clique em um componente para ver os detalhes.",
+      none:"nenhum componente do projeto",
       down:"ida",up:"volta",panel:"Detalhes do componente",liveStart:(o,n)=>o+": "+n+" passos, listados abaixo.",liveEnd:"Concluído: ",liveNode:n=>n+" selecionado. Detalhes no painel."},
     en:{kicker:"Interactive diagram · Lumini",title:"Explore the Lumini architecture",code:"View the real code ↗",
       noteB:"Illustrative diagram.",
-      note:"It shows the real organization of Lumini's code: the layers, the classes and who uses whom. The animation illustrates the path of a request; there is no server running here. The architecture is layered, inspired by Clean Architecture (not a rigorous implementation). Only the features already implemented appear, and only success paths: creating, listing and fetching lessons by id.",
+      note:"This shows how Lumini's code is organized: layers, classes and who uses what. No server is running. It follows Clean Architecture loosely. Only success cases are shown: create, list and get lessons by ID.",
       lOp:"Operation",lSteps:"Step by step",replay:"Replay animation",
       op0:"POST · create lesson",op1:"GET · list lessons",op2:"GET · lesson by id",
       legFlow:"call between layers",legUse:"uses the model / the entity",
-      domCap:"persistence-independent model",
+      domCap:"model with no database code",
       lResp:"Responsibility",lCls:"Classes",lUses:"Uses",lUsedBy:"Used by",lCode:"Code excerpt",
-      none:"no component of the project",hint:"Click a component to see its details.",
+      none:"nothing in the project",
       down:"down",up:"up",panel:"Component details",liveStart:(o,n)=>o+": "+n+" steps, listed below.",liveEnd:"Done: ",liveNode:n=>n+" selected. Details in the panel."}
   };
   const tr=k=>L[lg()][k];
@@ -46,10 +46,10 @@
       code:'public class CreateLessonRequest {\n    private String description;\n}\n\npublic class LessonResponse {\n    private Long id;\n    private String description;\n    public static LessonResponse fromDomain(Lesson lesson) { … }\n}'},
     u:{n:{pt:"Use Cases",en:"Use Cases"},cl:["CreateUseCase","GetAllUseCase","GetById"],col:1,row:2,
       resp:{pt:"Um Use Case por funcionalidade. Hoje cada um coordena a chamada e delega ao Gateway; não há regras de negócio adicionais nessas classes.",
-            en:"One Use Case per feature. Today each one coordinates the call and delegates to the Gateway; there are no additional business rules in these classes."},
+            en:"One Use Case per feature. Today each one coordinates the call and delegates to the Gateway; there are no extra business rules in these classes."},
       cls:[["CreateUseCase",{pt:"Cadastro: delega ao LessonGateway.save.",en:"Creation: delegates to LessonGateway.save."}],
            ["GetAllUseCase",{pt:"Listagem: delega ao LessonGateway.getAll.",en:"Listing: delegates to LessonGateway.getAll."}],
-           ["GetById",{pt:"Consulta por id: delega ao LessonGateway.findById.",en:"Fetch by id: delegates to LessonGateway.findById."}]],
+           ["GetById",{pt:"Consulta por id: delega ao LessonGateway.findById.",en:"Get by id: delegates to LessonGateway.findById."}]],
       code:'// anotadas com @Service\n// CreateUseCase  → lessonGateway.save(lesson)\n// GetAllUseCase  → lessonGateway.getAll()\n// GetById        → lessonGateway.findById(id)'},
     dom:{n:{pt:"Domain",en:"Domain"},cl:["Lesson"],col:2,row:2,span:2,dom:true,
       resp:{pt:"O modelo de negócio: a classe Lesson (id e description). É Java puro com Lombok, sem JPA e sem Spring, e não depende de nenhuma outra classe do projeto.",
@@ -58,7 +58,7 @@
       code:'// Lombok apenas, sem anotações JPA\npublic class Lesson {\n    private Long id;\n    private String description;\n}'},
     g:{n:{pt:"Gateway",en:"Gateway"},cl:["LessonGateway"],col:1,row:3,
       resp:{pt:"Faz a ponte entre o domínio e a persistência: converte Lesson em LessonEntity (e o contrário) e chama o Repository. No projeto é uma classe concreta (@Component), não uma interface.",
-            en:"Bridges the domain and persistence: converts Lesson to LessonEntity (and back) and calls the Repository. In the project it is a concrete class (@Component), not an interface."},
+            en:"Connects the domain to the database: converts Lesson to LessonEntity (and back) and calls the Repository. In the project it is a concrete class (@Component), not an interface."},
       cls:[["LessonGateway",{pt:"getAll(), save(Lesson) e findById(Long).",en:"getAll(), save(Lesson) and findById(Long)."}]],
       code:'getAll():   lessonRepository.findAll()\n              .stream().map(LessonEntity::toDomain).toList()\nsave(lesson):\n            lessonRepository.save(LessonEntity.fromDomain(lesson))\n              .toDomain()\nfindById(id):\n            lessonRepository.findById(id).get().toDomain()'},
     r:{n:{pt:"Repository",en:"Repository"},cl:["LessonRepository"],col:1,row:4,
@@ -298,11 +298,10 @@
   document.addEventListener("visibilitychange",()=>{document.hidden?pause():resume()});
 
   build();texts();
-  const relayout=()=>{layout()};
-  if(window.ResizeObserver)new ResizeObserver(relayout).observe(stage);
-  addEventListener("resize",relayout);
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(relayout);
-  relayout();
+  if(window.ResizeObserver)new ResizeObserver(layout).observe(stage);
+  addEventListener("resize",layout);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+  layout();
 
   window.__lmLang=()=>{texts();requestAnimationFrame(layout)};
 

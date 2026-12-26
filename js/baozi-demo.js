@@ -19,13 +19,13 @@
       errId:"Informe um id inteiro, só com dígitos.",errField:f=>"Preencha o campo “"+f+"” ou desmarque-o.",errDate:f=>"O campo “"+f+"” precisa de uma data válida (AAAA-MM-DD).",liveResp:(c,t)=>"Resposta: "+c+" "+t+"."},
     en:{kicker:"Interactive simulation · Baozi Store",title:"Try the Baozi Store API",code:"View the real code ↗",
       noteB:"Browser simulation.",
-      note:"There is no Spring Boot or MySQL running here: the Controller, Model and Repository are represented in JavaScript, with fictional data (the test data from the project's README) kept only in this page's memory. Routes, fields and responses follow the API's code; reloading the page resets the data.",
+      note:"Spring Boot and MySQL aren't running here. The layers are recreated in JavaScript, with test data from the project's README. Routes, fields and responses match the API. Reload to reset.",
       lRes:"Resource",lOp:"Operation",lId:"id (PathVariable)",lBody:"Request body (JSON)",send:"Send request",reset:"Reset data",
       lReq:"Request",lResp:"Response",lFlow:"Path through the layers",lTbl:"MySQL table (simulated)",nClient:"HTTP client",
       modelCap:"entity used by the Controller and the Repository",
       idle:"Send a request to see its path through the layers.",empty:"(empty table)",noBody:"(no body)",waiting:"…",
       opList:"GET list",opGet:"GET by id",send1:"send",
-      errId:"Enter an integer id, digits only.",errField:f=>"Fill in the “"+f+"” field or uncheck it.",errDate:f=>"The “"+f+"” field needs a valid date (YYYY-MM-DD).",liveResp:(c,t)=>"Response: "+c+" "+t+"."}
+      errId:"Enter a whole number for the id.",errField:f=>"Fill in the “"+f+"” field or uncheck it.",errDate:f=>"The “"+f+"” field needs a valid date (YYYY-MM-DD).",liveResp:(c,t)=>"Response: "+c+" "+t+"."}
   };
   const tr=k=>L[lg()][k];
 
@@ -322,7 +322,6 @@
       const el=root.querySelector('[data-val="'+t.dataset.inc+'"]');if(el)el.disabled=!t.checked;
       renderReq();return;
     }
-    if(t.dataset&&t.dataset.val){st.val[t.dataset.val]=t.value;st.dirty[t.dataset.val]=true;renderReq()}
   });
 
   function renderStatic(){root.querySelectorAll("[data-bz]").forEach(el=>{el.textContent=tr(el.dataset.bz)})}

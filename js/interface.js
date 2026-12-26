@@ -18,8 +18,9 @@
   menu.addEventListener("click",e=>{if(e.target.closest("a"))set(false)});
   /* Tab para fora do cabeçalho fecha o painel */
   head.addEventListener("focusout",e=>{if(isOpen()&&e.relatedTarget&&!head.contains(e.relatedTarget))set(false)});
-  /* ao ampliar a janela, o menu mobile deixa de existir */
-  matchMedia("(min-width:821px)").addEventListener("change",e=>{if(e.matches)set(false)});
+  /* ao ampliar a janela, o menu mobile deixa de existir.
+     O ponto de corte (880/881px) também está em css/styles.css: mude nos dois arquivos */
+  matchMedia("(min-width:881px)").addEventListener("change",e=>{if(e.matches)set(false)});
 })();
 
 /* ====== reveal ====== */
@@ -72,6 +73,7 @@ document.querySelectorAll(".demo-toggle").forEach(b=>b.addEventListener("click",
 (()=>{
   const btn=document.getElementById("cvBtn"),panel=document.getElementById("cvPanel"),img=document.getElementById("cvImg");
   let frame=document.getElementById("cvFrame");
+  /* o ponto de corte de 768px também está em css/styles.css: mude nos dois arquivos */
   const hero=btn.closest(".hero"),useImg=matchMedia("(max-width:768px), (pointer:coarse)");
   let isOpen=false;
   /* carrega só o que a largura atual mostra, e só depois que o painel é aberto */

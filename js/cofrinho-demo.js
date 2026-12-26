@@ -22,27 +22,27 @@
       locked:"Como no Java, o programa aguarda o valor da retirada antes de voltar ao menu.",
       ended:"Programa encerrado. Use “Reiniciar programa” para começar de novo.",
       idle:"Escolha uma opção do menu e execute. Cada passo aparece aqui.",
-      empty:"vazia",none:"sem registros",moeda:"moeda",
+      empty:"vazia",none:"sem registros",removed:"removida",
       aCon:"Console: saída do programa Java",aViz:"Visualização da demo, não é saída do programa",
       rst:"Programa reiniciado. Cofrinho vazio.",ex:"Exemplo carregado: Real 6,00, Real 4,00, Dólar 15,00 e Euro 7,00."},
     en:{kicker:"Interactive simulation · Cofrinho de Moedas",title:"Try Cofrinho de Moedas",code:"View the real code ↗",
       noteB:"Browser simulation.",
-      note:"No Java is running here: the logic of Cofrinho, RetiradaService and ExtratoService was reproduced in JavaScript, with the same messages, the fixed rates (US$ 1 = R$ 5.25; € 1 = R$ 5.65) and pt-BR number format. Data lives only in page memory and uses double, not BigDecimal, as in the original. The program also does not validate zero or negative values when adding, and the simulation keeps that behavior. Here values accept a comma or a dot, and menu options are buttons, so invalid-option messages never appear.",
+      note:"No Java is running here. The logic was recreated in JavaScript, with the same messages and rates. Like the original, it uses double and accepts zero or negative values. Menus are buttons, so you won't see invalid option messages.",
       lMenu:"Main menu",lCon:"Console · Java program output",lSteps:"Step by step",
-      lViz:"Demo visualization",vizNote:"Not program output: it shows the objects inside.",
+      lViz:"Demo visualization",vizNote:"Not program output: it shows the objects behind the scenes.",
       lList:"listaMoedas · ArrayList<Moeda>",lHist:"historico · List<String>",lCls:"Classes at work",
       example:"Load example",reset:"Restart program",
       o1:"1 · Add",o2:"2 · Withdraw",o3:"3 · List",o4:"4 · Converted total",o5:"5 · Statement",o0:"0 · Quit",
       lCur:"Currency",lOpt:"Option",lVal:"Amount",c0:"0 · Back",c1:"1 · Real",c2:"2 · Dollar",c3:"3 · Euro",
       r0:"0 · Back",r1:"1 · Empty it",r2:"2 · Real",r3:"3 · Dollar",r4:"4 · Euro",
       run:"Run",bal:(n,v)=>"Available balance in "+({"Dólar":"Dollar"}[n]||n)+": "+v,ask:n=>"How much do you want to withdraw in "+({"Dólar":"Dollar"}[n]||n)+"?",cont:"Continue",withdraw:"Withdraw",
-      bad:"Enter a valid number, for example 12,50.",
-      locked:"As in Java, the program waits for the withdrawal amount before going back to the menu.",
+      bad:"Enter a valid number, like 12.50 or 12,50.",
+      locked:"Like the Java program, this waits for the withdrawal amount before going back to the menu.",
       ended:"Program ended. Use “Restart program” to start again.",
       idle:"Pick a menu option and run it. Each step shows up here.",
-      empty:"empty",none:"no records",moeda:"coin",
+      empty:"empty",none:"no records",removed:"removed",
       aCon:"Console: Java program output",aViz:"Demo visualization, not program output",
-      rst:"Program restarted. Empty piggy bank.",ex:"Example loaded: Real 6,00, Real 4,00, Dollar 15,00 and Euro 7,00."}
+      rst:"Program restarted. The piggy bank is empty.",ex:"Example loaded: Real 6,00, Real 4,00, Dollar 15,00 and Euro 7,00."}
   };
   const tr=k=>L[lg()][k];
 
@@ -63,7 +63,7 @@
 
   /* ---------- as três moedas: subclasses de Moeda ---------- */
   const C={"1":{cls:"Real",nome:"Real",sym:"R$",rate:1,k:"R"},"2":{cls:"Dolar",nome:"Dólar",sym:"US$",rate:5.25,k:"D"},"3":{cls:"Euro",nome:"Euro",sym:"€",rate:5.65,k:"E"}};
-  const conv=c=>c.t==="1"?c.v:c.t==="2"?c.v*5.25:c.v*5.65;
+  const conv=c=>c.v*C[c.t].rate;
   const MENU="\n================ COFRINHO DE MOEDAS ================\n1. Adicionar moeda\n2. Retirar dinheiro do cofrinho\n3. Listar moedas\n4. Calcular total convertido para real\n5. Extrato / Resumo detalhado\n0. Encerrar programa\nEscolha uma opção: ";
   const fresh=()=>({list:[],hist:[],ended:false,aw:null});
   const sum=t=>{let s=0;for(const c of S.list)if(c.t===t)s+=c.v;return s};
@@ -264,11 +264,10 @@
   function renderViz(){
     const v=view||{list:[],hist:[],hl:{},gone:[],nodes:[]};
     const hl=v.hl||{};
-    const chip=(c,i,cls,idx)=>'<li class="cf-chip k'+c.t+" "+cls+'"><small>'+(idx===null?"removida":"["+i+"]")+"</small><b>"+C[c.t].cls+"</b><span>"+fmt2(c.v)+"</span></li>";
+    const chip=(c,i,cls,idx)=>'<li class="cf-chip k'+c.t+" "+cls+'"><small>'+(idx===null?tr("removed"):"["+i+"]")+"</small><b>"+C[c.t].cls+"</b><span>"+fmt2(c.v)+"</span></li>";
     let h=v.list.map((c,i)=>chip(c,i,((hl.new||[]).includes(i)?"new ":"")+((hl.chg||[]).includes(i)?"chg ":"")+((hl.act||[]).includes(i)?"act":""),i)).join("");
     h+=(v.gone||[]).map(c=>chip(c,0,"gone",null)).join("");
     if(!h)h='<li class="cf-emp">'+tr("empty")+"</li>";
-    if(lg()==="en")h=h.replace(/removida/g,"removed");
     $("#cfList").innerHTML=h;
     $("#cfHist").innerHTML=v.hist.length?v.hist.map(x=>"<li>"+esc(x)+"</li>").join(""):'<li class="cf-emp">'+tr("none")+"</li>";
     root.querySelectorAll(".cf-viz .bz-n").forEach(n=>n.classList.toggle("on",(v.nodes||[]).includes(n.dataset.n)));
@@ -314,7 +313,7 @@
     else if(S.aw&&!wasAw){const n=$("#cfW");if(n)n.focus({preventScroll:true})}
   }
   function restart(){
-    flush();clearTimeout(tm);tm=0;
+    flush();
     S=fresh();con=MENU;view=null;cur=null;u.val="";u.wval="";
     renderAll(true);
   }
@@ -328,7 +327,7 @@
   }
 
   root.addEventListener("click",e=>{
-    const b=e.target.closest("button");if(!b||!root.contains(b))return;
+    const b=e.target.closest("button");if(!b)return;
     const d=b.dataset;
     if(d.op!==undefined){if(!S.aw&&!S.ended){u.op=d.op;$("#cfMsg").textContent="";renderMenu();renderForm()}return}
     if(d.cur!==undefined){u.cur=d.cur;renderForm();return}
@@ -346,5 +345,4 @@
   });
   window.__cfLang=texts;
   texts();
-  window.__cf={fmt2,S:()=>S,con:()=>con};
 })();
