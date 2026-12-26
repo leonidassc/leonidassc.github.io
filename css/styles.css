@@ -365,6 +365,9 @@ nav{display:flex;align-items:center;justify-content:space-between;height:68px}
 /* telas altas e computadores largos: só a abertura usa a altura da tela, com teto; as outras seções ficam com o espaçamento normal */
 @media (min-height:1100px),(orientation:portrait) and (min-height:1000px),(min-width:1500px) and (pointer:fine){
   .hero{min-height:min(calc(100vh - 68px),50rem);min-height:min(calc(100svh - 68px),50rem)}
+}
+/* o espaçamento das seções não depende do mouse: vale também em tela larga com toque */
+@media (min-height:1100px),(orientation:portrait) and (min-height:1000px),(min-width:1500px){
   #demos,#formacao,#contato{min-height:0}
   #contato{padding-block:2.5rem}
 }
