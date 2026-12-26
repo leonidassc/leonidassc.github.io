@@ -8,7 +8,7 @@ Meu site pessoal, com apresentação, projetos e currículo.
 
 - Seção **Sobre**, com acesso rápido a projetos, contato e currículo.
 - Currículo em PDF dentro da própria página, em português e em inglês.
-- Cards dos projetos (Baozi Store, Lumini e Cofrinho), com tecnologias e link para o GitHub.
+- Cards dos projetos (Baozi Store, Lumini e Cofrinho de Moedas), com tecnologias e link para o GitHub.
 - Simulações interativas dentro dos projetos.
 - Alternância entre **português** e **inglês**.
 - Layout responsivo, para computador e celular.

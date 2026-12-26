@@ -53,7 +53,7 @@
       <div class="tile"><b>Java</b><span data-i18n="t1">Linguagem</span></div>
       <div class="tile"><b>Spring Boot</b><span data-i18n="t2">Framework</span></div>
       <div class="tile"><b>MySQL</b><span data-i18n="t3">Banco relacional</span></div>
-      <div class="tile"><b>APIs REST</b><span data-i18n="t4">API web</span></div>
+      <div class="tile"><b data-i18n="api_p">APIs REST</b><span data-i18n="t4">API web</span></div>
     </div>
     <div class="btns">
       <a class="btn fill" href="#projetos" data-i18n="cta1">Ver projetos</a>
@@ -72,31 +72,32 @@
 
 <!-- PROJETOS -->
 <section id="projetos"><div class="wrap">
-  <div class="eyebrow rv" data-i18n="nav_projects">Projetos</div>
+  <div class="eyebrow rv" data-i18n="proj_k">Portfólio</div>
   <h2 class="rv" data-i18n="proj_t">Projetos em Java</h2>
 
   <div class="grid">
     <article class="card rv">
       <div class="slot" data-img="baozi" data-alt="Postman: GET /produtos retornando 200 com os produtos cadastrados" data-alt-en="Postman: GET /produtos returning 200 with the registered products"></div>
-      <h3><small>API REST</small>Baozi Store</h3>
+      <h3><small data-i18n="api_s">API REST</small>Baozi Store</h3>
       <p data-i18n="p1">API desenvolvida com Java e Spring Boot, utilizando arquitetura MVC. Implementação de CRUD completo para gerenciamento de clientes, produtos e pedidos.</p>
-      <div class="tech"><span>Java</span><span>Spring Boot</span><span>MySQL</span><span>MVC</span><span>REST</span></div>
+      <div class="tech"><span>Java 25</span><span>Spring Boot</span><span>Spring Data JPA</span><span>MySQL</span><span>Gradle</span><span>MVC</span><span>REST</span></div>
       <div class="act"><a data-link="baozi_gh" href="#">GitHub ↗</a></div>
     </article>
 
     <article class="card rv">
       <div class="slot" data-img="lumini" data-alt="Lumini"></div>
       <h3><small data-i18n="p2k">Projeto colaborativo</small>Lumini</h3>
-      <p data-i18n="p2">Projeto colaborativo voltado à gamificação do ensino de Matemática e Física, tornando o aprendizado mais dinâmico por meio de recursos interativos. Backend desenvolvido com Java e Spring Boot, utilizando MySQL e arquitetura baseada em Clean Architecture.</p>
+      <p data-i18n="p2">Back-end de uma plataforma de aprendizagem de Matemática e Física. Hoje é uma API REST em camadas, inspirada em Clean Architecture, para cadastrar, listar e consultar aulas por ID, com Spring Boot e MySQL. O objetivo é tornar o ensino mais dinâmico com gamificação.</p>
+      <div class="status" data-i18n="p2s">● Em desenvolvimento</div>
       <div class="tech"><span>Java 25</span><span>Spring Boot 4</span><span>MySQL</span><span>Gradle</span><span>Lombok</span></div>
       <div class="act"><a data-link="lumini_gh" href="#">GitHub ↗</a></div>
     </article>
 
     <article class="card rv">
-      <div class="slot" data-img="cofrinho" data-alt="Cofrinho"></div>
-      <h3><small>POO</small>Cofrinho</h3>
+      <div class="slot" data-img="cofrinho" data-alt="Cofrinho de Moedas"></div>
+      <h3><small data-i18n="oop">POO</small>Cofrinho de Moedas</h3>
       <p data-i18n="p3">Aplicação desenvolvida em Java utilizando Programação Orientada a Objetos (POO), permitindo adicionar e remover moedas, consultar valores armazenados e converter o total para Real com taxas fixas de Dólar e Euro.</p>
-      <div class="tech"><span>Java</span><span>POO</span></div>
+      <div class="tech"><span>Java 25</span><span data-i18n="oop">POO</span></div>
       <div class="act"><a data-link="cofrinho_gh" href="#">GitHub ↗</a></div>
     </article>
   </div>
@@ -240,7 +241,7 @@
     <div class="demo-bar rv">
       <div class="demo-txt">
         <div class="bz-kicker" data-i18n="dk3"></div>
-        <h3>Cofrinho</h3>
+        <h3>Cofrinho de Moedas</h3>
         <p data-i18n="dd3"></p>
       </div>
       <button class="btn fill demo-toggle" type="button" aria-expanded="false" aria-controls="cofrinho-demo"><span class="t-o" data-i18n="demo_open">Testar simulação</span><span class="t-c" data-i18n="demo_close">Recolher simulação</span></button>

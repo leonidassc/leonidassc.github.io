@@ -326,6 +326,6 @@
   });
 
   function renderStatic(){root.querySelectorAll("[data-bz]").forEach(el=>{el.textContent=tr(el.dataset.bz)})}
-  window.__bzLang=()=>{renderStatic();renderAll()};
+  window.__bzLang=()=>{$("#bzMsg").textContent="";renderStatic();renderAll()};
   prefill(true);renderStatic();renderAll();
 })();

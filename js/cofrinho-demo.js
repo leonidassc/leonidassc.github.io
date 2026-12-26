@@ -7,7 +7,7 @@
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const K=s=>"<code>"+esc(s)+"</code>";
   const L={
-    pt:{kicker:"Simulação interativa · Cofrinho",title:"Experimente o Cofrinho",code:"Ver o código real ↗",
+    pt:{kicker:"Simulação interativa · Cofrinho de Moedas",title:"Experimente o Cofrinho de Moedas",code:"Ver o código real ↗",
       noteB:"Simulação no navegador.",
       note:"Não há Java rodando aqui: a lógica de Cofrinho, RetiradaService e ExtratoService foi reproduzida em JavaScript, com as mesmas mensagens, as taxas fixas (US$ 1 = R$ 5,25; € 1 = R$ 5,65) e o formato de números pt-BR. Os dados ficam só na memória da página e usam double, não BigDecimal, como no original. O programa também não valida valor zero ou negativo ao adicionar, e a simulação mantém esse comportamento. Aqui os valores aceitam vírgula ou ponto, e as opções dos menus são botões, por isso as mensagens de opção inválida não aparecem.",
       lMenu:"Menu principal",lCon:"Console · saída do programa Java",lSteps:"Passo a passo",
@@ -17,7 +17,7 @@
       o1:"1 · Adicionar",o2:"2 · Retirar",o3:"3 · Listar",o4:"4 · Total convertido",o5:"5 · Extrato",o0:"0 · Encerrar",
       lCur:"Moeda",lOpt:"Opção",lVal:"Valor",c0:"0 · Voltar",c1:"1 · Real",c2:"2 · Dólar",c3:"3 · Euro",
       r0:"0 · Voltar",r1:"1 · Esvaziar",r2:"2 · Real",r3:"3 · Dólar",r4:"4 · Euro",
-      run:"Executar",cont:"Continuar",withdraw:"Retirar",
+      run:"Executar",bal:(n,v)=>"Saldo disponível em "+n+": "+v,ask:n=>"Qual valor deseja retirar em "+n+"?",cont:"Continuar",withdraw:"Retirar",
       bad:"Digite um número válido, por exemplo 12,50.",
       locked:"Como no Java, o programa aguarda o valor da retirada antes de voltar ao menu.",
       ended:"Programa encerrado. Use “Reiniciar programa” para começar de novo.",
@@ -25,7 +25,7 @@
       empty:"vazia",none:"sem registros",moeda:"moeda",
       aCon:"Console: saída do programa Java",aViz:"Visualização da demo, não é saída do programa",
       rst:"Programa reiniciado. Cofrinho vazio.",ex:"Exemplo carregado: Real 6,00, Real 4,00, Dólar 15,00 e Euro 7,00."},
-    en:{kicker:"Interactive simulation · Cofrinho",title:"Try the Cofrinho",code:"See the real code ↗",
+    en:{kicker:"Interactive simulation · Cofrinho de Moedas",title:"Try Cofrinho de Moedas",code:"View the real code ↗",
       noteB:"Browser simulation.",
       note:"No Java is running here: the logic of Cofrinho, RetiradaService and ExtratoService was reproduced in JavaScript, with the same messages, the fixed rates (US$ 1 = R$ 5.25; € 1 = R$ 5.65) and pt-BR number format. Data lives only in page memory and uses double, not BigDecimal, as in the original. The program also does not validate zero or negative values when adding, and the simulation keeps that behavior. Here values accept a comma or a dot, and menu options are buttons, so invalid-option messages never appear.",
       lMenu:"Main menu",lCon:"Console · Java program output",lSteps:"Step by step",
@@ -35,7 +35,7 @@
       o1:"1 · Add",o2:"2 · Withdraw",o3:"3 · List",o4:"4 · Converted total",o5:"5 · Statement",o0:"0 · Quit",
       lCur:"Currency",lOpt:"Option",lVal:"Amount",c0:"0 · Back",c1:"1 · Real",c2:"2 · Dollar",c3:"3 · Euro",
       r0:"0 · Back",r1:"1 · Empty it",r2:"2 · Real",r3:"3 · Dollar",r4:"4 · Euro",
-      run:"Run",cont:"Continue",withdraw:"Withdraw",
+      run:"Run",bal:(n,v)=>"Available balance in "+({"Dólar":"Dollar"}[n]||n)+": "+v,ask:n=>"How much do you want to withdraw in "+({"Dólar":"Dollar"}[n]||n)+"?",cont:"Continue",withdraw:"Withdraw",
       bad:"Enter a valid number, for example 12,50.",
       locked:"As in Java, the program waits for the withdrawal amount before going back to the menu.",
       ended:"Program ended. Use “Restart program” to start again.",
@@ -205,12 +205,12 @@
   /* ---------- reprodução dos passos ---------- */
   const lastLine=o=>{const t=o.replace(MENU,"").trim().split("\n").filter(Boolean);return t[t.length-1]||""};
   const live=$("#cfLive");
-  function say(m){live.textContent="";requestAnimationFrame(()=>{live.textContent=m})}
+  function say(m,l){live.lang=l||document.documentElement.lang;live.textContent="";requestAnimationFrame(()=>{live.textContent=m})}
   function applyStep(i){const s=cur.steps[i];con+=s.out;view=s;cur.n=i+1}
   function finish(){
     tm=0;
     const m=cur.steps.say||lastLine(cur.steps[cur.steps.length-1].out);
-    renderAll(true);if(m&&!cur.silent)say(m);
+    renderAll(true);if(m&&!cur.silent)say(m,"pt-BR"); /* saída do programa Java: sempre em português */
   }
   function flush(){
     if(!tm)return;clearTimeout(tm);tm=0;
@@ -247,7 +247,7 @@
     const go=(lab)=>'<button class="btn fill" type="button" data-f="go" id="cfGo"'+(dis?" disabled":"")+'>'+esc(lab)+"</button>";
     const inp=(id,v,lab,d)=>'<label class="bz-lab" for="'+id+'">'+esc(lab)+'</label><input class="cf-in" type="text" inputmode="decimal" autocomplete="off" maxlength="15" id="'+id+'" data-f="'+id+'" value="'+esc(v).replace(/"/g,"&quot;")+'"'+(d?" disabled":"")+">";
     if(S.aw){
-      h='<p class="cf-q">'+esc("Saldo disponível em "+S.aw.nome+": "+fmt2(S.aw.saldo))+"</p>"+inp("cfW",u.wval,"Qual valor deseja retirar em "+S.aw.nome+"?",false)+'<div>'+go(tr("withdraw"))+"</div>";
+      h='<p class="cf-q">'+esc(tr("bal")(S.aw.nome,fmt2(S.aw.saldo)))+"</p>"+inp("cfW",u.wval,tr("ask")(S.aw.nome),false)+'<div>'+go(tr("withdraw"))+"</div>";
     }else if(u.op==="1"){
       h='<span class="bz-lab">'+tr("lCur")+'</span><div class="bz-seg" role="group" aria-label="'+esc(tr("lCur"))+'">'+seg(["0","1","2","3"].map(k=>[k,tr("c"+k)]),u.cur,"cur",dis)+"</div>"+inp("cfV",u.val,tr("lVal"),dis||u.cur==="0")+"<div>"+go(tr("run"))+"</div>";
     }else if(u.op==="2"){
@@ -284,6 +284,7 @@
     if(withForm!==false)renderForm();
   }
   function texts(){
+    live.lang=document.documentElement.lang;live.textContent="";
     root.querySelectorAll("[data-cf]").forEach(e=>{e.textContent=tr(e.dataset.cf)});
     root.querySelectorAll("[data-cfa]").forEach(e=>e.setAttribute("aria-label",tr(e.dataset.cfa)));
     renderAll(true);
