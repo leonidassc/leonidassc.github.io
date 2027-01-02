@@ -4,11 +4,11 @@ const CONFIG = {
   links: {
     linkedin:"https://www.linkedin.com/in/leonidas-costa/", email:"mailto:leonidascostadev@gmail.com", github:"https://github.com/leonidassc",
     baozi_gh:"https://github.com/leonidassc/baozi-store-api", lumini_gh:"https://github.com/leonidassc/Lumini", cofrinho_gh:"https://github.com/leonidassc/cofrinho-de-moedas", burger_gh:"https://github.com/leonidassc/joguinho",
-    kinu_gh:"https://github.com/leonidassc/kinu", kinu_site:"https://leonidassc.github.io/kinu/", amora_gh:"https://github.com/leonidassc/casa-amora", amora_site:"https://leonidassc.github.io/casa-amora/"
+    kinu_gh:"https://github.com/leonidassc/kinu", kinu_site:"https://leonidassc.github.io/kinu/"
   },
-  images: { baozi:"img/baozi.png", lumini:"img/lumini.jpg", cofrinho:"img/cofrinho.png", burger:"img/burger-rush.gif", kinu:"img/kinu.jpg", amora:"img/casa-amora.jpg" },
+  images: { baozi:"img/baozi.png", lumini:"img/lumini.jpg", cofrinho:"img/cofrinho.png", burger:"img/burger-rush.gif", kinu:"img/kinu.jpg" },
   /* enquadramento da imagem dentro do card (opcional) */
-  imagePos: { baozi:"center 92%", kinu:"center top", amora:"center top" }
+  imagePos: { baozi:"center 92%", kinu:"center top" }
 };
 document.querySelectorAll("[data-link]").forEach(a=>{
   const u=CONFIG.links[a.dataset.link];

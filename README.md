@@ -7,7 +7,7 @@ Meu portfólio pessoal, feito com HTML, CSS e JavaScript puros, sem framework, e
 ## Seções
 
 - **Sobre:** apresentação, principais tecnologias e currículo.
-- **Projetos:** três projetos em Java e outros três projetos.
+- **Projetos:** três projetos em Java e outros dois projetos.
 - **Demonstrações:** três demonstrações interativas.
 - **Formação:** minha trajetória de estudos.
 - **Contato:** links para falar comigo.
@@ -21,7 +21,6 @@ Meu portfólio pessoal, feito com HTML, CSS e JavaScript puros, sem framework, e
 | Lumini | Back-end de uma plataforma de aprendizagem de Matemática e Física (colaborativo, em desenvolvimento) |
 | Burger Rush | Jogo 2D em Python com Pygame |
 | KINU · Cozinha Japonesa | Site de um restaurante fictício |
-| Casa Amora | Protótipo de site para um espaço de manicure |
 
 ## Demonstrações interativas
 
